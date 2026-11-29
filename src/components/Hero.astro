@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import portrait from '../assets/portrait.jpg';
+import { ui } from '../i18n/ui';
+import { useTranslatedPath, type Lang } from '../i18n/utils';
+import SocialLinks from './SocialLinks.astro';
+interface Props { lang: Lang; site: CollectionEntry<'site'> }
+const { lang, site } = Astro.props;
+const data = site.data;
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{data.role[lang]}</p>
+      <h1>{data.name[lang]}</h1>
+      <p class="hero-tagline">{data.tagline[lang]}</p>
+      <ul class="hero-interests">
+        {data.researchInterests.map((interest) => <li>{interest[lang]}</li>)}
+      </ul>
+      <p class="hero-bio">{data.bio[lang]}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={useTranslatedPath('/publications/', lang)}>{ui[lang].nav.publications}</a>
+        <a class="button button-secondary" href={useTranslatedPath('/projects/', lang)}>{ui[lang].nav.projects}</a>
+      </div>
+      <SocialLinks lang={lang} links={data.links} />
+    </div>
+    <div class="hero-portrait">
+      <Image src={portrait} alt={lang === 'zh' ? '白東衢個人肖像' : 'Portrait of Tung-Chu Bai'} widths={[480, 720, 960]} sizes="(max-width: 767px) 80vw, 380px" />
+    </div>
+  </div>
+</section>

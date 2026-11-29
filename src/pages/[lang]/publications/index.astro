@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PublicationCard from '../../../components/PublicationCard.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import { supportedLangs, type Lang } from '../../../i18n/utils';
+import { ui } from '../../../i18n/ui';
+import { getPublications } from '../../../lib/content';
+
+export const getStaticPaths = (() => supportedLangs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const publications = await getPublications();
+const labels = ui[lang];
+---
+<BaseLayout lang={lang} title={labels.publications.title} description={labels.publications.subtitle} path={`/${lang}/publications/`}>
+  <section class="section container page-intro">
+    <SectionHeading id="publications-title" level={1} eyebrow={labels.common.research} title={labels.publications.title} description={labels.publications.subtitle} />
+    <div class="publications-list">
+      {publications.map((publication) => <PublicationCard lang={lang} publication={publication} headingLevel={2} />)}
+    </div>
+  </section>
+</BaseLayout>
