@@ -6,8 +6,8 @@ status: team-project
 tier: T2
 evidence: research-claim
 evidenceNote:
-  zh: 團隊專題，程式碼公開於 NextBai/BloomWareApp，但頁面敘述取自倉庫自述與期末成果，2026-11-29 未在本機啟動服務，也未取得團隊對授權與成果歸屬的正式確認，因此以研究宣稱呈現。
-  en: A team project whose code is public under NextBai/BloomWareApp, but the wording here comes from the repository's own text and the final course deliverable. It was not launched locally on 2026-11-29, and the team has not confirmed licensing or ownership, so it is labelled a research claim.
+  zh: 團隊專題。倉庫已於 2026-11-29 轉為私有，程式碼不在公開倉庫檢視，因此本頁不附 GitHub 連結；敘述取自團隊文件與期末成果，2026-11-29 未在本機啟動服務，也未取得團隊對授權與成果歸屬的正式確認，因此以研究宣稱呈現。
+  en: A team project. The repository became private on 2026-11-29, so this page carries no GitHub link and the code cannot be inspected here; the wording comes from the team's own documents and the final course deliverable. It was not launched locally on 2026-11-29 and the team has not confirmed licensing or ownership, so it is labelled a research claim.
 year: 2026
 title: BloomWareApp
 tagline:
@@ -26,7 +26,5 @@ role:
   zh: 團隊專題成員，負責個人化 Agent 與聲紋辨識相關整合。
   en: Team-project member responsible for personalized-agent and speaker-recognition integration.
 stack: [Python, Speaker verification, Emotion analysis, MCP, Firestore]
-links:
-  - label: { zh: GitHub, en: GitHub }
-    url: https://github.com/NextBai/BloomWareApp
+links: []
 ---
