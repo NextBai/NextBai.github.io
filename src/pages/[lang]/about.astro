@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import Timeline from '../../components/Timeline.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { supportedLangs, type Lang } from '../../i18n/utils';
+import { ui } from '../../i18n/ui';
+import { getSite, getTimeline } from '../../lib/content';
+
+export const getStaticPaths = (() => supportedLangs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const site = await getSite();
+const timeline = await getTimeline();
+const labels = ui[lang];
+---
+<BaseLayout lang={lang} title={labels.about.title} description={site.data.tagline[lang]} path={`/${lang}/about/`}>
+  <section class="section container page-intro">
+    <SectionHeading id="about-title" level={1} eyebrow={labels.common.profile} title={labels.about.title} />
+    <div class="about-grid">
+      <div>
+        <h2>{labels.about.biography}</h2>
+        <p>{site.data.bio[lang]}</p>
+        <h2>{labels.about.interests}</h2>
+        <ul>{site.data.researchInterests.map((interest) => <li>{interest[lang]}</li>)}</ul>
+      </div>
+      <div>
+        <h2>{labels.about.education}</h2>
+        <Timeline lang={lang} entries={timeline.filter((entry) => entry.data.kind !== 'award')} />
+      </div>
+    </div>
+    <section class="skills-section">
+      <h2>{lang === 'zh' ? '技能分群' : 'Skills'}</h2>
+      <div class="skills-grid">
+        {site.data.skills.map((group) => (
+          <article>
+            <h3>{group.group[lang]}</h3>
+            <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+    <h2>{labels.about.contact}</h2>
+    <SocialLinks lang={lang} links={site.data.links} />
+  </section>
+</BaseLayout>

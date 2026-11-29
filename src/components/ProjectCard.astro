@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui } from '../i18n/ui';
+import { useTranslatedPath, type Lang } from '../i18n/utils';
+import TagList from './TagList.astro';
+interface Props { lang: Lang; project: CollectionEntry<'projects'>; headingLevel?: 2 | 3 }
+const { lang, project, headingLevel = 3 } = Astro.props;
+const data = project.data;
+const labels = ui[lang];
+const href = useTranslatedPath(`/projects/${data.slug}/`, lang);
+---
+<article class="project-card" data-category={data.category}>
+  <div class="project-card-top">
+    <span class="eyebrow">{labels.projects.categories[data.category]}</span>
+    <span>{data.year} · {labels.projects.status[data.status]}</span>
+  </div>
+  {headingLevel === 2 ? <h2><a href={href}>{data.title}</a></h2> : <h3><a href={href}>{data.title}</a></h3>}
+  <p class="project-tagline">{data.tagline[lang]}</p>
+  <p>{data.approach[lang]}</p>
+  <p class="project-role"><strong>{labels.common.role}:</strong> {data.role[lang]}</p>
+  <TagList tags={data.stack} label={labels.common.topics} />
+  <div class="card-links">
+    <a href={href}>{labels.common.viewProject}</a>
+    {data.links[0] && <a href={data.links[0].url} target="_blank" rel="noreferrer">{labels.common.sourceCode}</a>}
+  </div>
+</article>

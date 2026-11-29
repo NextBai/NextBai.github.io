@@ -1,0 +1,17 @@
+---
+import { ui } from '../i18n/ui';
+import { useTranslatedPath, type Lang } from '../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const labels = ui[lang];
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {new Date().getFullYear()} Tung-Chu Bai / 白東衢</p>
+    <nav aria-label={lang === 'zh' ? '頁尾導覽' : 'Footer navigation'}>
+      <a href={useTranslatedPath('/publications/', lang)}>{labels.nav.publications}</a>
+      <a href={useTranslatedPath('/projects/', lang)}>{labels.nav.projects}</a>
+      <a href="https://orcid.org/0009-0006-3031-2373" target="_blank" rel="noreferrer">ORCID</a>
+    </nav>
+  </div>
+</footer>

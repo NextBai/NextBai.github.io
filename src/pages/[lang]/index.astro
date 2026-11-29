@@ -1,0 +1,57 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ResearchFocus from '../../components/ResearchFocus.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import ProjectsGrid from '../../components/ProjectsGrid.astro';
+import Timeline from '../../components/Timeline.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import { supportedLangs, useTranslatedPath, type Lang } from '../../i18n/utils';
+import { ui } from '../../i18n/ui';
+import { getFeaturedPublications, getProjects, getSite, getTimeline } from '../../lib/content';
+
+export const getStaticPaths = (() => {
+  return supportedLangs.map((lang) => ({ params: { lang } }));
+}) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const labels = ui[lang];
+const site = await getSite();
+const publications = await getFeaturedPublications();
+const projects = await getProjects();
+const timeline = await getTimeline();
+const path = `/${lang}/`;
+---
+<BaseLayout lang={lang} title={`${site.data.name[lang]} | ${site.data.role[lang]}`} description={site.data.tagline[lang]} path={path}>
+  <Hero lang={lang} site={site} />
+  <section class="section container" aria-labelledby="research-title">
+    <SectionHeading id="research-title" eyebrow={labels.common.research} title={labels.home.research} />
+    <ResearchFocus lang={lang} />
+  </section>
+  <section class="section section-alt" aria-labelledby="publications-title">
+    <div class="container">
+      <SectionHeading id="publications-title" eyebrow={labels.common.selectedWork} title={labels.home.selectedPublications} />
+      <div class="publications-list">
+        {publications.map((publication) => <PublicationCard lang={lang} publication={publication} />)}
+      </div>
+      <p class="section-more"><a href={useTranslatedPath('/publications/', lang)}>{labels.nav.publications}</a></p>
+    </div>
+  </section>
+  <section class="section container" aria-labelledby="projects-title">
+    <SectionHeading id="projects-title" eyebrow={labels.common.work} title={labels.home.selectedProjects} />
+    <ProjectsGrid lang={lang} projects={projects} />
+  </section>
+  <section class="section section-alt" aria-labelledby="timeline-title">
+    <div class="container">
+      <SectionHeading id="timeline-title" eyebrow={labels.common.path} title={labels.home.timeline} />
+      <Timeline lang={lang} entries={timeline} />
+    </div>
+  </section>
+  <section class="section container contact-section" aria-labelledby="contact-title">
+    <SectionHeading id="contact-title" eyebrow={labels.common.connect} title={labels.home.contact} />
+    <p>{lang === 'zh' ? '歡迎透過以下平台聯繫我。' : 'Feel free to connect through the following platforms.'}</p>
+    <SocialLinks lang={lang} links={site.data.links} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TagList from '../../../components/TagList.astro';
+import { supportedLangs, useTranslatedPath, type Lang } from '../../../i18n/utils';
+import { ui } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return supportedLangs.flatMap((lang) => projects.map((project) => ({
+    params: { lang, slug: project.data.slug },
+    props: { project, lang },
+  })));
+}
+
+const { project, lang } = Astro.props as { project: CollectionEntry<'projects'>; lang: Lang };
+const data = project.data;
+const labels = ui[lang];
+---
+<BaseLayout lang={lang} title={`${data.title} | Tung-Chu Bai`} description={data.tagline[lang]} path={`/${lang}/projects/${data.slug}/`}>
+  <article class="section container detail-page">
+    <a class="back-link" href={useTranslatedPath('/projects/', lang)}>{labels.common.back}</a>
+    <header class="detail-header">
+      <p class="eyebrow">{labels.projects.categories[data.category]} · {labels.projects.status[data.status]}</p>
+      <h1>{data.title}</h1>
+      <p class="project-tagline">{data.tagline[lang]}</p>
+      <TagList tags={data.stack} label={labels.common.topics} />
+    </header>
+    <div class="project-detail-grid">
+      <section><h2>{lang === 'zh' ? '問題' : 'Problem'}</h2><p>{data.problem[lang]}</p></section>
+      <section><h2>{lang === 'zh' ? '方法' : 'Approach'}</h2><p>{data.approach[lang]}</p></section>
+      <section><h2>{lang === 'zh' ? '成果與狀態' : 'Outcome & status'}</h2><p>{data.outcome[lang]}</p></section>
+      <section><h2>{labels.common.role}</h2><p>{data.role[lang]}</p></section>
+    </div>
+    <div class="detail-links">
+      {data.links.map((link) => <a class="button button-primary" href={link.url} target="_blank" rel="noreferrer">{link.label[lang]}</a>)}
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n/utils';
+import ProjectCard from './ProjectCard.astro';
+interface Props { lang: Lang; projects: CollectionEntry<'projects'>[]; headingLevel?: 2 | 3 }
+const { lang, projects, headingLevel = 3 } = Astro.props;
+const labels = ui[lang].projects;
+const filters = ['all', 'research', 'systems', 'creative', 'team'] as const;
+---
+<div class="project-filters" role="group" aria-label={labels.filter}>
+  {filters.map((filter) => (
+    <button type="button" data-filter={filter} aria-pressed={filter === 'all' ? 'true' : 'false'}>
+      {labels.categories[filter]}
+    </button>
+  ))}
+</div>
+<div class="projects-grid">
+  {projects.map((project) => <ProjectCard lang={lang} project={project} headingLevel={headingLevel} />)}
+</div>
+<script>
+  const groups = [...document.querySelectorAll<HTMLElement>('.project-filters')];
+  for (const group of groups) {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+    const grid = group.nextElementSibling;
+    if (!(grid instanceof HTMLElement) || !grid.classList.contains('projects-grid')) continue;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.project-card')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        for (const card of cards) card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+    }
+  }
+</script>

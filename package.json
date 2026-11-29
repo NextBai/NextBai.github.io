@@ -1,0 +1,25 @@
+{
+  "name": "nextbai-academic-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "prepare:images": "node scripts/prepare-images.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "astro check",
+    "verify": "npm run check && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "astro": "latest",
+    "gray-matter": "latest",
+    "sharp": "latest",
+    "typescript": "latest"
+  }
+}

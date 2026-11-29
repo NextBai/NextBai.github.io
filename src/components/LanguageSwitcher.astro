@@ -1,0 +1,19 @@
+---
+import { useTranslatedPath, type Lang } from '../i18n/utils';
+interface Props { lang: Lang; currentPath: string }
+const { lang, currentPath } = Astro.props;
+const route = currentPath.replace(/^\/(zh|en)(?=\/|$)/, '') || '/';
+const links = [
+  { lang: 'zh' as const, label: '中文' },
+  { lang: 'en' as const, label: 'EN' },
+];
+---
+<nav class="language-switcher" aria-label={lang === 'zh' ? '語言' : 'Language'}>
+  {links.map((link) => (
+    <a
+      href={useTranslatedPath(route, link.lang)}
+      hreflang={link.lang === 'zh' ? 'zh-Hant' : 'en'}
+      aria-current={link.lang === lang ? 'true' : undefined}
+    ><span lang={link.lang === 'zh' ? 'zh-Hant' : 'en'}>{link.label}</span></a>
+  ))}
+</nav>

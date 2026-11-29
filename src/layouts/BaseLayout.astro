@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/utils';
+import { getSite } from '../lib/content';
+import { buildPersonJsonLd } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { lang, title, description, path } = Astro.props;
+const htmlLang = lang === 'zh' ? 'zh-Hant' : 'en';
+const canonical = new URL(path, Astro.site).href;
+const zhPath = path.replace(/^\/(zh|en)(?=\/|$)/, '/zh');
+const enPath = path.replace(/^\/(zh|en)(?=\/|$)/, '/en');
+const site = await getSite();
+const personSchema = buildPersonJsonLd({
+  name: site.data.name,
+  role: site.data.role,
+  url: canonical,
+  links: site.data.links,
+});
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <link rel="alternate" hreflang="zh-Hant" href={new URL(zhPath, Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://nextbai.github.io/images/og-portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {lang === 'zh'
+        ? <>跳至主要內容 / <span lang="en">Skip to content</span></>
+        : <><span lang="zh-Hant">跳至主要內容</span> / Skip to content</>}
+    </a>
+    <Header lang={lang} currentPath={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

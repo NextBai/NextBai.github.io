@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/utils';
+interface Props { lang: Lang; entries: CollectionEntry<'timeline'>[] }
+const { lang, entries } = Astro.props;
+---
+<ol class="timeline">
+  {entries.map((entry) => (
+    <li>
+      <time datetime={entry.data.date}>{entry.data.endDate ? `${entry.data.date} — ${entry.data.endDate}` : entry.data.date}</time>
+      <h3>{entry.data.title[lang]}</h3>
+      <p class="timeline-organization">{entry.data.organization[lang]}</p>
+      <p>{entry.data.description[lang]}</p>
+    </li>
+  ))}
+</ol>
