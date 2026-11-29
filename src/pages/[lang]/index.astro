@@ -10,7 +10,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import { supportedLangs, useTranslatedPath, type Lang } from '../../i18n/utils';
 import { ui } from '../../i18n/ui';
-import { getFeaturedPublications, getProjects, getSite, getTimeline } from '../../lib/content';
+import { getFeaturedPublications, getFeaturedProjects, getSite, getTimeline } from '../../lib/content';
 
 export const getStaticPaths = (() => {
   return supportedLangs.map((lang) => ({ params: { lang } }));
@@ -20,7 +20,7 @@ const lang = Astro.params.lang as Lang;
 const labels = ui[lang];
 const site = await getSite();
 const publications = await getFeaturedPublications();
-const projects = await getProjects();
+const projects = await getFeaturedProjects();
 const timeline = await getTimeline();
 const path = `/${lang}/`;
 ---

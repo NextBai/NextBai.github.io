@@ -14,6 +14,10 @@ const href = useTranslatedPath(`/projects/${data.slug}/`, lang);
     <span class="eyebrow">{labels.projects.categories[data.category]}</span>
     <span>{data.year} · {labels.projects.status[data.status]}</span>
   </div>
+  <p class="project-portfolio-labels">
+    <span class="project-tier" title={`${labels.projects.tierHeading} ${data.tier}`}>{labels.projects.tier[data.tier]}</span>
+    <span class="project-evidence" data-evidence={data.evidence}>{labels.projects.evidence[data.evidence]}</span>
+  </p>
   {headingLevel === 2 ? <h2><a href={href}>{data.title}</a></h2> : <h3><a href={href}>{data.title}</a></h3>}
   <p class="project-tagline">{data.tagline[lang]}</p>
   <p>{data.approach[lang]}</p>
