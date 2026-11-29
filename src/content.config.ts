@@ -78,7 +78,8 @@ export const collections = {
       outcome: localizedText,
       role: localizedText,
       stack: z.array(z.string()).min(2),
-      links: z.array(link).min(1),
+      // 倉庫轉私有後專案可以沒有外部連結，Template 對空清單會略過按鈕
+      links: z.array(link).default([]),
     }),
   }),
   timeline: defineCollection({

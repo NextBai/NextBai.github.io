@@ -89,12 +89,51 @@ test('Multi_SignView stays a research asset until the tri-modal run is executed'
   assert.match(JSON.stringify(multi), /雙模態|bimodal|bi-modal/i, 'the bimodal finding must stay disclosed');
 });
 
-test('every project links back to its own NextBai repository', () => {
+const PRIVATE_CODE_SLUGS = ['bloomwareapp', '2026-aiot'];
+
+test('public-repo projects link their own NextBai repository, private ones link nothing', () => {
   for (const data of projects) {
+    if (PRIVATE_CODE_SLUGS.includes(data.slug)) {
+      assert.deepEqual(data.links ?? [], [], `${data.slug} must not expose a link to a private repository`);
+      assert.match(
+        JSON.stringify(data.evidenceNote),
+        /私有|private/i,
+        `${data.slug} must state in its evidence note that the repository is private`
+      );
+      continue;
+    }
     assert.ok(
       data.links.some((link) => /^https:\/\/github\.com\/NextBai\/[A-Za-z0-9_.-]+$/.test(link.url)),
       `${data.slug} must link its source repository`
     );
+  }
+});
+
+test('no project content references a repository outside the six public ones', () => {
+  // 對外足跡收斂到 6 個公開倉庫（2026-11-29 Phase 4），其余一律不得出現倉庫連結
+  const PUBLIC_REPOS = [
+    'https://github.com/NextBai/NextBai',
+    'https://github.com/NextBai/NextBai.github.io',
+    'https://github.com/NextBai/SignAR',
+    'https://github.com/NextBai/Multi_SignView',
+    'https://github.com/NextBai/realtime-translator-avatar-live',
+    'https://github.com/NextBai/neonsynth',
+  ];
+  const PRIVATIZED = ['2024graphicsb', '2025_Introduction_to_Interaction', 'messengerbot', 'AFAD_Age_Gender_Identify', '2026_AIoT', 'BloomWareApp'];
+  for (const data of projects) {
+    for (const link of data.links ?? []) {
+      assert.ok(
+        PUBLIC_REPOS.some((repo) => link.url.startsWith(repo)),
+        `${data.slug} links a repository that is no longer public: ${link.url}`
+      );
+    }
+    const blob = JSON.stringify(data);
+    for (const repo of PRIVATIZED) {
+      assert.ok(
+        !blob.includes(`github.com/NextBai/${repo}`),
+        `${data.slug} still embeds a GitHub URL for the privatized ${repo}`
+      );
+    }
   }
 });
 

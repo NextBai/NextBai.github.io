@@ -37,6 +37,6 @@ links:
   - label: { zh: LinkedIn, en: LinkedIn }
     url: https://www.linkedin.com/in/xiaobai1221/
   - label: { zh: Hugging Face, en: Hugging Face }
-    url: https://huggingface.co/XiaoBai1221
+    url: https://huggingface.co/LawrenceBai
 portrait: /images/portrait-960.webp
 ---
