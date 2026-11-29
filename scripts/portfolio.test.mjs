@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
+
+// 對外界面敘事一致性檢查（Phase 2c）：
+// 重點是「已經驗證的」與「研究宣稱」必須在外觀上可分辨，且精選清單與
+// 深度研究報告的 T1–T5 分類一致，避免首頁把未驗證的狀態當成成果呈現。
+
+const contentRoot = fileURLToPath(new URL('../src/content/', import.meta.url));
+const uiPath = fileURLToPath(new URL('../src/i18n/ui.ts', import.meta.url));
+const files = readdirSync(contentRoot, { recursive: true })
+  .filter((file) => String(file).endsWith('.md'))
+  .map((file) => join(contentRoot, String(file)));
+
+const projects = files
+  .filter((file) => file.replaceAll('\\', '/').includes('/content/projects/'))
+  .map((file) => matter(readFileSync(file, 'utf8')).data);
+const siteFile = files.find((file) => file.replaceAll('\\', '/').includes('/content/site/'));
+const site = matter(readFileSync(siteFile, 'utf8')).data;
+
+const TIERS = ['T1', 'T2', 'T3', 'T4', 'T5'];
+// 驗證狀態只有兩種：維護狀態由 tier 呈現（T5 歸檔與課程），不重複編碼成第三種證據。
+const EVIDENCE = ['verified', 'research-claim'];
+// 與報告 3.4 節一致：T2 公開旗艦才是首頁精選
+const FLAGSHIP_SLUGS = ['bloomwareapp', 'neonsynth', 'realtime-translator-avatar-live', 'signar'];
+
+function assertLocalized(value, label) {
+  assert.equal(typeof value?.zh, 'string', `${label}.zh must be a string`);
+  assert.equal(typeof value?.en, 'string', `${label}.en must be a string`);
+  assert.ok(value.zh.trim(), `${label}.zh must not be empty`);
+  assert.ok(value.en.trim(), `${label}.en must not be empty`);
+}
+
+test('every project declares a portfolio tier and an evidence label', () => {
+  assert.ok(projects.length >= 5, 'projects collection must not be empty');
+  for (const data of projects) {
+    assert.ok(TIERS.includes(data.tier), `${data.slug}.tier must be one of ${TIERS.join(', ')}`);
+    assert.ok(EVIDENCE.includes(data.evidence), `${data.slug}.evidence must be one of ${EVIDENCE.join(', ')}`);
+  }
+});
+
+test('every evidence label states what was checked and when', () => {
+  for (const data of projects) {
+    assertLocalized(data.evidenceNote, `${data.slug}.evidenceNote`);
+    assert.match(data.evidenceNote.zh, /\d{4}-\d{2}-\d{2}/, `${data.slug}.evidenceNote.zh needs a check date`);
+    assert.match(data.evidenceNote.en, /\d{4}-\d{2}-\d{2}/, `${data.slug}.evidenceNote.en needs a check date`);
+  }
+});
+
+test('featured projects are exactly the T2 public flagships', () => {
+  for (const data of projects) {
+    assert.equal(
+      data.featured,
+      data.tier === 'T2',
+      `${data.slug}: featured must follow tier (T2 only), got tier=${data.tier} featured=${data.featured}`
+    );
+  }
+  assert.deepEqual(projects.filter((data) => data.featured).map((data) => data.slug).sort(), FLAGSHIP_SLUGS);
+});
+
+test('a deployed status is only allowed with verified evidence and a live URL', () => {
+  for (const data of projects) {
+    if (data.status !== 'deployed') continue;
+    assert.equal(data.evidence, 'verified', `${data.slug} claims deployment without verified evidence`);
+    assert.ok(
+      data.links.some((link) => !link.url.startsWith('https://github.com/')),
+      `${data.slug} is labeled deployed but exposes no live URL`
+    );
+  }
+});
+
+test('SignAR is not presented as live while its endpoint answers 502', () => {
+  // 2026-11-29 以 HTTP GET 查證 https://signar.zeabur.app/ 與 /health 皆回傳 502
+  const signar = projects.find((data) => data.slug === 'signar');
+  assert.notEqual(signar.status, 'deployed', 'signar must not claim deployment while the endpoint is unreachable');
+  assert.equal(signar.evidence, 'research-claim');
+  assert.match(signar.outcome.zh, /502/, 'signar outcome must state the observed HTTP status');
+  assert.match(signar.outcome.en, /502/, 'signar outcome must state the observed HTTP status');
+});
+
+test('Multi_SignView stays a research asset until the tri-modal run is executed', () => {
+  const multi = projects.find((data) => data.slug === 'multi-signview');
+  assert.equal(multi.tier, 'T3');
+  assert.equal(multi.featured, false);
+  assert.equal(multi.evidence, 'research-claim');
+  assert.match(JSON.stringify(multi), /雙模態|bimodal|bi-modal/i, 'the bimodal finding must stay disclosed');
+});
+
+test('every project links back to its own NextBai repository', () => {
+  for (const data of projects) {
+    assert.ok(
+      data.links.some((link) => /^https:\/\/github\.com\/NextBai\/[A-Za-z0-9_.-]+$/.test(link.url)),
+      `${data.slug} must link its source repository`
+    );
+  }
+});
+
+test('site profile links the GitHub profile that is meant to link back', () => {
+  assert.ok(
+    site.links.some((link) => link.url === 'https://github.com/NextBai'),
+    'site profile must link https://github.com/NextBai for the bidirectional entry'
+  );
+  // 站點自己必須有明確的 canonical URL，profile README 才能指回來
+  const astroConfig = readFileSync(fileURLToPath(new URL('../astro.config.mjs', import.meta.url)), 'utf8');
+  assert.match(astroConfig, /site:\s*'https:\/\/nextbai\.github\.io'/, 'astro.config must declare the Pages URL');
+  const dataSource = readFileSync(fileURLToPath(new URL('../src/lib/data.ts', import.meta.url)), 'utf8');
+  assert.match(dataSource, /sameAs:\s*site\.links\.map/, 'Person JSON-LD must publish the profile links as sameAs');
+});
+
+test('both dictionaries label every tier and evidence value', () => {
+  const uiSource = readFileSync(uiPath, 'utf8');
+  for (const key of EVIDENCE) {
+    assert.equal(
+      (uiSource.match(new RegExp(`(?:'|\\b)${key}(?:'|\\b):`, 'g')) ?? []).length,
+      2,
+      `evidence label '${key}' must exist in zh and en dictionaries`
+    );
+  }
+  for (const tier of TIERS) {
+    assert.equal(
+      (uiSource.match(new RegExp(`\\b${tier}:`, 'g')) ?? []).length,
+      2,
+      `tier label ${tier} must exist in zh and en dictionaries`
+    );
+  }
+});
+
+test('the homepage shows only featured projects, matching the tier rule', () => {
+  const contentLib = readFileSync(fileURLToPath(new URL('../src/lib/content.ts', import.meta.url)), 'utf8');
+  assert.match(
+    contentLib,
+    /export async function getFeaturedProjects\(\)/,
+    'lib/content.ts must expose getFeaturedProjects()'
+  );
+  const home = readFileSync(fileURLToPath(new URL('../src/pages/[lang]/index.astro', import.meta.url)), 'utf8');
+  assert.match(home, /getFeaturedProjects\(\)/, 'the homepage selected-projects section must use featured projects');
+  assert.doesNotMatch(home, /const projects = await getProjects\(\)/, 'the homepage must not list every project');
+  assert.equal(
+    projects.filter((data) => data.featured).length,
+    4,
+    'exactly four projects may appear on the homepage'
+  );
+});
+
+test('project templates render the evidence label', () => {
+  const card = readFileSync(fileURLToPath(new URL('../src/components/ProjectCard.astro', import.meta.url)), 'utf8');
+  const detail = readFileSync(fileURLToPath(new URL('../src/pages/[lang]/projects/[slug].astro', import.meta.url)), 'utf8');
+  assert.match(card, /data\.evidence/, 'ProjectCard must show the evidence label');
+  assert.match(detail, /data\.evidence/, 'project detail page must show the evidence label');
+  assert.match(detail, /evidenceNote/, 'project detail page must show what was verified');
+});

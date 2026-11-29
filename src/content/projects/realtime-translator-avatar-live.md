@@ -3,6 +3,11 @@ slug: realtime-translator-avatar-live
 featured: true
 category: systems
 status: research-prototype
+tier: T2
+evidence: research-claim
+evidenceNote:
+  zh: 倉庫公開且含 run.py、requirements.txt 與 templates，但執行需要 Gemini Live API 金鑰；2026-11-29 查證 README 與倉庫均未提供託網 demo 網址，也未在本機啟動服務，因此即時翻譯延遲與口型同步效果屬研究宣稱而非已驗證結果。
+  en: The repository is public and ships run.py, requirements.txt, and templates, but running it needs a Gemini Live API key. Checked on 2026-11-29 — neither the README nor the repository offers a hosted demo, and the service was not started locally, so the latency and lip-sync results remain research claims rather than verified outcomes.
 year: 2026
 title: realtime-translator-avatar-live
 tagline:

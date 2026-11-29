@@ -61,7 +61,7 @@ test('first release contains the approved content counts', () => {
   assert.equal(entries('projects').length, 6);
   assert.equal(entries('timeline').length, 5);
   assert.equal(entries('publications').filter(({ data }) => data.featured).length, 5);
-  assert.equal(entries('projects').filter(({ data }) => data.featured).length, 6);
+  assert.equal(entries('projects').filter(({ data }) => data.featured).length, 4);
 });
 
 test('every publication and project has complete bilingual copy', () => {
