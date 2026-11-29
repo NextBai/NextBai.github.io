@@ -3,6 +3,11 @@ slug: neonsynth
 featured: true
 category: creative
 status: prototype
+tier: T2
+evidence: verified
+evidenceNote:
+  zh: 2026-11-29 直接以瀏覽器開啟倉庫根目錄的 index.html（64,499 bytes、MIT 授權）查證：頁面完成載入，點擊「啟動音訊核心」後啟動遮罩消失、鋼琴與步進音序控件出現、示波器 canvas 已完成繪製。驗證範圍是本機檔案，專案本身沒有託管版網址。
+  en: Verified on 2026-11-29 by opening index.html from the repository root directly in a browser (64,499 bytes, MIT). The page loads, and after the "START ENGINE" button the overlay disappears while the piano, step-sequencer controls, and a painted visualizer canvas appear. The check covers the local file; the project has no hosted URL.
 year: 2026
 title: neonsynth
 tagline:
