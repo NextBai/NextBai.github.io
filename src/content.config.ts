@@ -65,6 +65,11 @@ export const collections = {
       featured: z.boolean().default(true),
       category: z.enum(['research', 'systems', 'creative', 'team']),
       status: z.enum(['deployed', 'prototype', 'research-prototype', 'design-study', 'team-project']),
+      // 對外組合的分層（與深度研究報告 3.4 節的 T1–T5 同一套分類）
+      tier: z.enum(['T1', 'T2', 'T3', 'T4', 'T5']),
+      // 「已驗證」與「研究宣稱」必須在外觀上可分辨
+      evidence: z.enum(['verified', 'research-claim']),
+      evidenceNote: localizedText,
       year: z.number().int().min(2020).max(2100),
       title: z.string(),
       tagline: localizedText,

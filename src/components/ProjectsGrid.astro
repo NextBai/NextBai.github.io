@@ -7,9 +7,11 @@ interface Props { lang: Lang; projects: CollectionEntry<'projects'>[]; headingLe
 const { lang, projects, headingLevel = 3 } = Astro.props;
 const labels = ui[lang].projects;
 const filters = ['all', 'research', 'systems', 'creative', 'team'] as const;
+// 只列出真的有對應專案的篩選，避免首頁（僅精選）出現按了會清空清單的死鍵
+const activeFilters = filters.filter((filter) => filter === 'all' || projects.some((project) => project.data.category === filter));
 ---
 <div class="project-filters" role="group" aria-label={labels.filter}>
-  {filters.map((filter) => (
+  {activeFilters.map((filter) => (
     <button type="button" data-filter={filter} aria-pressed={filter === 'all' ? 'true' : 'false'}>
       {labels.categories[filter]}
     </button>

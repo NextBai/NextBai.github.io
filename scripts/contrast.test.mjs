@@ -23,6 +23,11 @@ test('core text color pairs meet WCAG AA', () => {
     ['teal', 'paper'],
     ['surface', 'teal'],
     ['ochre-ink', 'paper'],
+    // 專案卡片與證據徽章實際落在 --surface 背景上（ProjectCard.astro / global.css）
+    ['muted', 'surface'],
+    ['teal', 'surface'],
+    ['ochre-ink', 'surface'],
+    ['ink', 'surface'],
   ];
   for (const [foreground, background] of pairs) {
     assert.ok(contrast(token(foreground), token(background)) >= 4.5, `${foreground}/${background}`);

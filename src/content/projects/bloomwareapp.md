@@ -3,6 +3,11 @@ slug: bloomwareapp
 featured: true
 category: team
 status: team-project
+tier: T2
+evidence: research-claim
+evidenceNote:
+  zh: 團隊專題，程式碼公開於 NextBai/BloomWareApp，但頁面敘述取自倉庫自述與期末成果，2026-11-29 未在本機啟動服務，也未取得團隊對授權與成果歸屬的正式確認，因此以研究宣稱呈現。
+  en: A team project whose code is public under NextBai/BloomWareApp, but the wording here comes from the repository's own text and the final course deliverable. It was not launched locally on 2026-11-29, and the team has not confirmed licensing or ownership, so it is labelled a research claim.
 year: 2026
 title: BloomWareApp
 tagline:

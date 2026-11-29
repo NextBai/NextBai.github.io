@@ -22,11 +22,15 @@ const labels = ui[lang];
   <article class="section container detail-page">
     <a class="back-link" href={useTranslatedPath('/projects/', lang)}>{labels.common.back}</a>
     <header class="detail-header">
-      <p class="eyebrow">{labels.projects.categories[data.category]} · {labels.projects.status[data.status]}</p>
+      <p class="eyebrow">{labels.projects.categories[data.category]} · {labels.projects.status[data.status]} · {labels.projects.tierHeading} {data.tier}</p>
       <h1>{data.title}</h1>
       <p class="project-tagline">{data.tagline[lang]}</p>
       <TagList tags={data.stack} label={labels.common.topics} />
     </header>
+    <aside class="evidence-note" data-evidence={data.evidence}>
+      <p class="evidence-label">{labels.projects.evidence[data.evidence]}</p>
+      <p class="evidence-detail"><strong>{labels.projects.evidenceNote}:</strong> {data.evidenceNote[lang]}</p>
+    </aside>
     <div class="project-detail-grid">
       <section><h2>{lang === 'zh' ? '問題' : 'Problem'}</h2><p>{data.problem[lang]}</p></section>
       <section><h2>{lang === 'zh' ? '方法' : 'Approach'}</h2><p>{data.approach[lang]}</p></section>
