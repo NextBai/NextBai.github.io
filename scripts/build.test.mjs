@@ -81,7 +81,7 @@ test('every localized page has exact html lang metadata', () => {
 });
 
 test('every localized page marks skip-link language parts', () => {
-  assert.equal(localizedPages.length, 34);
+  assert.equal(localizedPages.length, 40);
   for (const { file, route } of localizedPages) {
     const html = readFileSync(file, 'utf8');
     const skipLink = html.match(/<a\b(?=[^>]*\bclass="skip-link")[^>]*>([\s\S]*?)<\/a>/i)?.[1];
@@ -94,7 +94,7 @@ test('every localized page marks skip-link language parts', () => {
 });
 
 test('every localized page marks language-switcher endonyms', () => {
-  assert.equal(localizedPages.length, 34);
+  assert.equal(localizedPages.length, 40);
   for (const { file } of localizedPages) {
     const html = readFileSync(file, 'utf8');
     const switcher = html.match(/<nav\b(?=[^>]*\bclass="language-switcher")[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
@@ -178,13 +178,13 @@ test('404 uses a single-default-language title and marks English passage languag
   assert.match(html, /<a href="\/en\/" lang="en">English homepage<\/a>/);
 });
 
-test('sitemap URL set exactly matches all 34 unique localized routes', () => {
+test('sitemap URL set exactly matches all 40 unique localized routes', () => {
   const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const sitemapUrls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const outputUrls = localizedPages.map(({ route }) => `${siteOrigin}${route}`);
-  assert.equal(sitemapUrls.length, 34);
+  assert.equal(sitemapUrls.length, 40);
   assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'sitemap URLs must be unique');
-  assert.equal(outputUrls.length, 34);
+  assert.equal(outputUrls.length, 40);
   assert.equal(new Set(outputUrls).size, outputUrls.length, 'localized output routes must be unique');
   assert.deepEqual([...new Set(sitemapUrls)].sort(), [...new Set(outputUrls)].sort());
 });

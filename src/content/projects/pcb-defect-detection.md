@@ -1,0 +1,52 @@
+---
+slug: pcb-defect-detection
+featured: false
+category: research
+status: research-prototype
+tier: T3
+evidence: research-claim
+evidenceNote:
+  zh: >-
+    研究宣稱層級。2026-11-30 查證：headline mAP@0.5:0.95 = 0.5397 來自 `inference/infer/class_names.json` 記錄的 3 seed（0/1/2）端到端 pycocotools 重評，與該檔九類 per-class AP 平均 ≈0.5393 自洽；0.5411 則是訓練日誌 v11a epoch 9 的 EMA 峰值，屬另一種測量，不可混用。三個 seed 的 std = 0.0 出自評估端固定 seed 的確定性，不代表模型穩定性，且逐筆 `eval_results.json` 未保留，故 0.5397 屬彙總層級驗證。YOLO26x 0.4896 基線與 13 項早期失敗實驗因 run 目錄不在封裝內，列為未驗證。
+  en: >-
+    Research-claim tier. Checked 2026-11-30: the headline mAP@0.5:0.95 = 0.5397 comes from the 3-seed (0/1/2) end-to-end pycocotools re-evaluation recorded in `inference/infer/class_names.json` and is self-consistent with that file's nine per-class APs (mean ≈0.5393); 0.5411 is instead the training-log EMA peak at epoch 9 of run v11a, a different measurement that must not be substituted. The zero standard deviation across seeds reflects evaluation-side determinism, not model stability, and the per-image `eval_results.json` was not preserved, so 0.5397 is verified at the aggregate level. The YOLO26x 0.4896 baseline and 13 early failed experiments have no run directories in the bundle and are marked unverified.
+year: 2026
+title: PCB Defect Detection (RF-DETR-L)
+tagline:
+  zh: >-
+    9 類 PCB 表面瑕疵的小目標偵測，外加一條誠實的消融紀錄。
+  en: >-
+    Nine-class PCB surface-defect detection for tiny objects, with an honest ablation trail.
+problem:
+  zh: >-
+    PCB 瑕疵常小於 30 像素且類別外觀高度相似（例如 spurious copper 與 short circuit），226×226 原圖的中位數框寬只有約 21 像素，一般偵測器在此尺度的 mAP@0.5:0.95 天花板很低。
+  en: >-
+    PCB defects are often under 30 pixels and visually similar across classes (spurious copper versus short circuit); the median box width in the 226x226 source images is about 21 pixels, which structurally caps mAP@0.5:0.95 for conventional detectors.
+approach:
+  zh: >-
+    採用 RF-DETR-L（Roboflow，ICLR 2026）在 640 解析度上做三階段接力微調（v9 → v11a，lr 5e-5、11 epochs、每 epoch 748 步），接力只載入 `checkpoint_best_ema.pth` 的模型權重而非 optimizer state，以繞開 bf16 與 fused-Adam 的 dtype 不相容。資料端以 CLAHE、gamma 與雜訊做 copy-paste 增強，把類別不平衡從 4.9 倍壓到約 1.1 倍。
+  en: >-
+    RF-DETR-L (Roboflow, ICLR 2026) at 640 resolution, trained through a three-stage relay (v9 to v11a, lr 5e-5, 11 epochs, 748 steps per epoch). Each stage resumes from weights only, not optimiser state, to dodge the bf16 plus fused-Adam dtype incompatibility. The data side uses CLAHE, gamma and noise plus copy-paste augmentation to compress class imbalance from 4.9x to about 1.1x.
+outcome:
+  zh: >-
+    mAP@0.5:0.95 = 0.5397、mAP@0.5 = 0.8677、mAP@0.75 = 0.5715；類別從 HB 0.8321 到 SP 0.4025。最後一階段（v9→v11a）只帶來 +0.0008 的增益，真正的躍進來自換架構與解析度、以及修掉 COCO `file_name` 必須是 `images/<basename>` 的 bug；SAHI 切片反而讓 mAP 掉 23%。公開倉庫 15 項測試通過，128 MB 權重改由 Hugging Face  Hosting，倉庫不含影像與權重。
+  en: >-
+    mAP@0.5:0.95 = 0.5397, mAP@0.5 = 0.8677, mAP@0.75 = 0.5715, with per-class AP from 0.8321 (HB) down to 0.4025 (SP). The final relay stage added only +0.0008; the real gains came from changing architecture and resolution and from fixing the COCO `file_name` prefix bug, while SAHI slicing cost 23% mAP. The public repository passes 15 tests, the 128 MB checkpoint is hosted on Hugging Face, and Git contains neither images nor weights.
+role:
+  zh: >-
+    團隊專題，本人負責模型訓練鏈、評估協定與公開發布（含資料集授權查核：DsPCBSD+ 為 Figshare CC BY 4.0，須署名）。其他組員貢獻未在此宣稱。
+  en: >-
+    Team project; my scope was the training chain, the evaluation protocol and the publication work, including verifying dataset licensing (DsPCBSD+ is CC BY 4.0 on Figshare, attribution required). Teammate contributions are not claimed here.
+stack: [Python, RF-DETR, PyTorch, COCO, pycocotools, Flask, pytest, GitHub Actions]
+links:
+  - label: { zh: GitHub, en: GitHub }
+    url: https://github.com/NextBai/pcb-defect-detection
+  - label: { zh: 模型權重, en: Model weights }
+    url: https://huggingface.co/LawrenceBai/rfdetr-l-pcb-defect
+---
+
+## 補充說明 / Additional notes
+
+上架前把資料來源查清楚了：原始 `MANIFEST.md` 的「來源」欄只是搜尋字串佔位符，實際出處是 Shengping Lv 等人 2024 年發布於 Figshare 的 DsPCBSD+（DOI `10.6084/m9.figshare.24970329.v1`，配套論文 *Scientific Data* 11:811），授權 **CC BY 4.0，必須署名**。同資料、同 val split 的公開基準對照為 Co-DETR 0.492、YOLOv6-L6 0.514，但因解析度與訓練配方不同，只作方向性比較。
+
+Before publishing, the dataset provenance was resolved: the original `MANIFEST.md` carried only a search-string placeholder, whereas the real source is DsPCBSD+, released by Shengping Lv et al. in 2024 on Figshare (DOI `10.6084/m9.figshare.24970329.v1`, companion paper *Scientific Data* 11:811) under **CC BY 4.0, attribution required**. Same-data, same-val-split published baselines are Co-DETR 0.492 and YOLOv6-L6 0.514, quoted as directional only because resolution and recipe differ.
