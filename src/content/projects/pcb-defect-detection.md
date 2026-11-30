@@ -24,14 +24,14 @@ problem:
     PCB defects are often under 30 pixels and visually similar across classes (spurious copper versus short circuit); the median box width in the 226x226 source images is about 21 pixels, which structurally caps mAP@0.5:0.95 for conventional detectors.
 approach:
   zh: >-
-    採用 RF-DETR-L（Roboflow，ICLR 2026）在 640 解析度上做三階段接力微調（v9 → v11a，lr 5e-5、11 epochs、每 epoch 748 步），接力只載入 `checkpoint_best_ema.pth` 的模型權重而非 optimizer state，以繞開 bf16 與 fused-Adam 的 dtype 不相容。資料端以 CLAHE、gamma 與雜訊做 copy-paste 增強，把類別不平衡從 4.9 倍壓到約 1.1 倍。
+    採用 RF-DETR-L（Roboflow，ICLR 2026）在 640 解析度上做三階段接力微調（v8 → v9 → v11a，lr 5e-5、11 epochs、每 epoch 748 步），接力只載入 `checkpoint_best_ema.pth` 的模型權重而非 optimizer state，以繞開 bf16 與 fused-Adam 的 dtype 不相容。資料端以 CLAHE、gamma 與雜訊做 copy-paste 增強，把類別不平衡從 4.9 倍壓到約 1.1 倍。
   en: >-
-    RF-DETR-L (Roboflow, ICLR 2026) at 640 resolution, trained through a three-stage relay (v9 to v11a, lr 5e-5, 11 epochs, 748 steps per epoch). Each stage resumes from weights only, not optimiser state, to dodge the bf16 plus fused-Adam dtype incompatibility. The data side uses CLAHE, gamma and noise plus copy-paste augmentation to compress class imbalance from 4.9x to about 1.1x.
+    RF-DETR-L (Roboflow, ICLR 2026) at 640 resolution, trained through a three-stage relay (v8 to v9 to v11a, lr 5e-5, 11 epochs, 748 steps per epoch). Each stage resumes from weights only, not optimiser state, to dodge the bf16 plus fused-Adam dtype incompatibility. The data side uses CLAHE, gamma and noise plus copy-paste augmentation to compress class imbalance from 4.9x to about 1.1x.
 outcome:
   zh: >-
-    mAP@0.5:0.95 = 0.5397、mAP@0.5 = 0.8677、mAP@0.75 = 0.5715；類別從 HB 0.8321 到 SP 0.4025。最後一階段（v9→v11a）只帶來 +0.0008 的增益，真正的躍進來自換架構與解析度、以及修掉 COCO `file_name` 必須是 `images/<basename>` 的 bug；SAHI 切片反而讓 mAP 掉 23%。公開倉庫 15 項測試通過，128 MB 權重改由 Hugging Face  Hosting，倉庫不含影像與權重。
+    mAP@0.5:0.95 = 0.5397、mAP@0.5 = 0.8677、mAP@0.75 = 0.5710；類別從 HB 0.8321 到 SP 0.4025。最後一階段（v9→v11a）只帶來 +0.0008 的增益，真正的躍進來自換架構與解析度、以及修掉 COCO `file_name` 必須是 `images/<basename>` 的 bug；SAHI 切片反而讓 mAP 掉 23%。公開倉庫 20 項測試通過（訓練端 7＋推論端 13，CI 雙 job 全綠），權重改由 Hugging Face Hosting，倉庫不含影像與權重；成果另以零依賴、中英可切換的免費靜態結果板展示。
   en: >-
-    mAP@0.5:0.95 = 0.5397, mAP@0.5 = 0.8677, mAP@0.75 = 0.5715, with per-class AP from 0.8321 (HB) down to 0.4025 (SP). The final relay stage added only +0.0008; the real gains came from changing architecture and resolution and from fixing the COCO `file_name` prefix bug, while SAHI slicing cost 23% mAP. The public repository passes 15 tests, the 128 MB checkpoint is hosted on Hugging Face, and Git contains neither images nor weights.
+    mAP@0.5:0.95 = 0.5397, mAP@0.5 = 0.8677, mAP@0.75 = 0.5710, with per-class AP from 0.8321 (HB) down to 0.4025 (SP). The final relay stage added only +0.0008; the real gains came from changing architecture and resolution and from fixing the COCO `file_name` prefix bug, while SAHI slicing cost 23% mAP. The public repository passes 20 tests (7 training-side plus 13 inference-side, both CI jobs green), the checkpoint is hosted on Hugging Face, and Git contains neither images nor weights; the results are also shown on a dependency-free, bilingual static board.
 role:
   zh: >-
     團隊專題，本人負責模型訓練鏈、評估協定與公開發布（含資料集授權查核：DsPCBSD+ 為 Figshare CC BY 4.0，須署名）。其他組員貢獻未在此宣稱。
@@ -43,6 +43,8 @@ links:
     url: https://github.com/NextBai/pcb-defect-detection
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/rfdetr-l-pcb-defect
+  - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
+    url: https://huggingface.co/spaces/LawrenceBai/pcb-defect-results
 ---
 
 ## 補充說明 / Additional notes
@@ -50,3 +52,7 @@ links:
 上架前把資料來源查清楚了：原始 `MANIFEST.md` 的「來源」欄只是搜尋字串佔位符，實際出處是 Shengping Lv 等人 2024 年發布於 Figshare 的 DsPCBSD+（DOI `10.6084/m9.figshare.24970329.v1`，配套論文 *Scientific Data* 11:811），授權 **CC BY 4.0，必須署名**。同資料、同 val split 的公開基準對照為 Co-DETR 0.492、YOLOv6-L6 0.514，但因解析度與訓練配方不同，只作方向性比較。
 
 Before publishing, the dataset provenance was resolved: the original `MANIFEST.md` carried only a search-string placeholder, whereas the real source is DsPCBSD+, released by Shengping Lv et al. in 2024 on Figshare (DOI `10.6084/m9.figshare.24970329.v1`, companion paper *Scientific Data* 11:811) under **CC BY 4.0, attribution required**. Same-data, same-val-split published baselines are Co-DETR 0.492 and YOLOv6-L6 0.514, quoted as directional only because resolution and recipe differ.
+
+展示全走免費方案：結果板是 Hugging Face 的 **Static** Space（Gradio／Docker Space 跑在 `cpu-basic` 需要 PRO，建立時直接回 402），所以頁面做成零外部依賴、離線也能開的單頁儀表板；想實際跑推論的人照 README 指令在自己機器的 CPU 上執行即可。CI 也在這條免費路徑上抓到一個真缺陷：`webapp/app.py` 硬寫 `async_mode="eventlet"`，而 runner 不裝 eventlet 時 python-engineio 会在 import 階段就丟 `ValueError: Invalid async_mode specified`，改成依實際安裝依序挑选 eventlet→gevent→threading 後兩條 job 才全綠。
+
+Everything here stays free: the board is a Hugging Face **Static** Space (a Gradio or Docker Space on `cpu-basic` requires PRO and returns 402 at creation), so it ships as a single dependency-free page that also works offline, while anyone who wants real inference runs the README commands on their own CPU. The free CI path also caught a genuine defect — `webapp/app.py` hard-coded `async_mode="eventlet"`, and without eventlet installed python-engineio raises `ValueError: Invalid async_mode specified` at import time; resolving the transport from what is actually installed (eventlet → gevent → threading) is what turned both jobs green.

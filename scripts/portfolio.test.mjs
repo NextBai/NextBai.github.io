@@ -123,7 +123,11 @@ test('no project content references a repository outside the public allowlist', 
     'https://github.com/NextBai/pcb-defect-detection',
   ];
   // 權重一律走 Hugging Face 免費公開儲存，不进 Git 倉庫
-  const PUBLIC_MODEL_HOSTS = ['https://huggingface.co/LawrenceBai/'];
+  // 2026-12-01：加入免費 Static Space 展示面（`/spaces/LawrenceBai/…`），同樣是本人擁有且公開的去处
+  const PUBLIC_MODEL_HOSTS = [
+    'https://huggingface.co/LawrenceBai/',
+    'https://huggingface.co/spaces/LawrenceBai/',
+  ];
   const PRIVATIZED = ['2024graphicsb', '2025_Introduction_to_Interaction', 'messengerbot', 'AFAD_Age_Gender_Identify', '2026_AIoT', 'BloomWareApp'];
   for (const data of projects) {
     for (const link of data.links ?? []) {
