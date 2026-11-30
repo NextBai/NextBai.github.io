@@ -56,9 +56,10 @@ test('slugs are unique within each collection', () => {
   }
 });
 
-test('first release contains the approved content counts', () => {
+test('site content matches the approved inventory counts', () => {
   assert.equal(entries('publications').length, 7);
-  assert.equal(entries('projects').length, 6);
+  // 6 個組合專案 + 2026-12-01 發布的 3 個研究公開倉專案
+  assert.equal(entries('projects').length, 9);
   assert.equal(entries('timeline').length, 5);
   assert.equal(entries('publications').filter(({ data }) => data.featured).length, 5);
   assert.equal(entries('projects').filter(({ data }) => data.featured).length, 4);

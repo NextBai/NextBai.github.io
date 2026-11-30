@@ -109,8 +109,8 @@ test('public-repo projects link their own NextBai repository, private ones link 
   }
 });
 
-test('no project content references a repository outside the six public ones', () => {
-  // 對外足跡收斂到 6 個公開倉庫（2026-11-29 Phase 4），其余一律不得出現倉庫連結
+test('no project content references a repository outside the public allowlist', () => {
+  // 對外足跡收斂到 6 個公開倉庫（2026-11-29 Phase 4）；2026-12-01 加入三個研究公開倉與其權重倉
   const PUBLIC_REPOS = [
     'https://github.com/NextBai/NextBai',
     'https://github.com/NextBai/NextBai.github.io',
@@ -118,13 +118,19 @@ test('no project content references a repository outside the six public ones', (
     'https://github.com/NextBai/Multi_SignView',
     'https://github.com/NextBai/realtime-translator-avatar-live',
     'https://github.com/NextBai/neonsynth',
+    'https://github.com/NextBai/chest-xray-radlora',
+    'https://github.com/NextBai/cxr-grounded-report',
+    'https://github.com/NextBai/pcb-defect-detection',
   ];
+  // 權重一律走 Hugging Face 免費公開儲存，不进 Git 倉庫
+  const PUBLIC_MODEL_HOSTS = ['https://huggingface.co/LawrenceBai/'];
   const PRIVATIZED = ['2024graphicsb', '2025_Introduction_to_Interaction', 'messengerbot', 'AFAD_Age_Gender_Identify', '2026_AIoT', 'BloomWareApp'];
   for (const data of projects) {
     for (const link of data.links ?? []) {
       assert.ok(
-        PUBLIC_REPOS.some((repo) => link.url.startsWith(repo)),
-        `${data.slug} links a repository that is no longer public: ${link.url}`
+        PUBLIC_REPOS.some((repo) => link.url.startsWith(repo)) ||
+          PUBLIC_MODEL_HOSTS.some((host) => link.url.startsWith(host)),
+        `${data.slug} links a repository that is not on the public allowlist: ${link.url}`
       );
     }
     const blob = JSON.stringify(data);
