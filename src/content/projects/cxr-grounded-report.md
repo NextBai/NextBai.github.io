@@ -29,9 +29,9 @@ approach:
     Layer 1 routes normal versus abnormal with a 769-parameter linear probe on frozen Rad-DINO masked-mean features, calibrated to at least 99.5% abnormal recall; Layer 2 generates boxes and reports zero-shot with CURE plus CLAHE pre-processing. A 500-image stratified sample, a four-way failure taxonomy and McNemar tests decompose the ceiling, and pooling ablations show CLS pooling drives the bimodal saturation.
 outcome:
   zh: >-
-    完整系統 500 張結構分 78.0%（正常短路命中率 92.4%、異常有框率 63.6%）；只做分流的 Gate-Only 已有 76.2%，也就是第二層淨增益僅 +1.8 pp，代價卻是每張多約 10 秒與 ~9 GB VRAM。公開倉庫 131 項測試通過（核心 18＋推論端 113，CI 雙 job 全綠）並附重現指令；生成層依賴需授權的 google/medgemma-4b-it，因此僅將閘門權重上架 Hugging Face，不開放免費 CPU Space。
+    完整系統 500 張結構分 78.0%（正常短路命中率 92.4%、異常有框率 63.6%）；只做分流的 Gate-Only 已有 76.2%，也就是第二層淨增益僅 +1.8 pp，代價卻是每張多約 10 秒與 ~9 GB VRAM。公開倉庫 132 項測試通過（核心 19＋推論端 113，CI 雙 job 全綠）並附重現指令；生成層依賴需授權的 google/medgemma-4b-it，因此僅將閘門權重上架 Hugging Face，不開放免費 CPU Space。
   en: >-
-    The full system reaches 78.0% structural score on 500 images (92.4% normal short-circuit, 63.6% abnormal-with-box), while Gate-Only already reaches 76.2% — so the second layer buys +1.8 pp at roughly 10 extra seconds and ~9 GB VRAM per image. The public repository passes 131 tests (18 core plus 113 inference-side, both CI jobs green) and ships reproduction commands; because generation depends on the gated google/medgemma-4b-it, only the gate weights are on Hugging Face and no free CPU Space is offered.
+    The full system reaches 78.0% structural score on 500 images (92.4% normal short-circuit, 63.6% abnormal-with-box), while Gate-Only already reaches 76.2% — so the second layer buys +1.8 pp at roughly 10 extra seconds and ~9 GB VRAM per image. The public repository passes 132 tests (19 core plus 113 inference-side, both CI jobs green) and ships reproduction commands; because generation depends on the gated google/medgemma-4b-it, only the gate weights are on Hugging Face and no free CPU Space is offered.
 role:
   zh: >-
     團隊專題，本人負責推論管線實作、評估重算與公開佈局（權重改由 Hugging Face 分發，倉庫僅留 SHA256 與取得指令）。其他模組屬其他組員的工作，不在本項宣稱範圍。

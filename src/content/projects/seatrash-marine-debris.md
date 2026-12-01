@@ -11,7 +11,7 @@ evidenceNote:
     記錄的驗證端重評（1,512 張、34 類 macro mAP@0.5），評估器本身另有
     `docs/evidence/E4_self_consistency.json` 的四項自洽數字；提交檔完整 SHA256
     `ff8587d7650a62ff9b98fc3539a776d3feba3c1ca993adb80ff05e94eceffe58` 在四個檔案中一致。
-    42 項 torch-free 測試在本機實跑通過（0 skipped），Ubuntu 與 Windows 雙 job CI 全綠。
+    43 項 torch-free 測試在本機實跑通過（0 skipped），Ubuntu 與 Windows 雙 job CI 全綠。
     未驗證項：0.7416315 屬 Kaggle 私有測試集成績，本地無 ground truth 可重算；
     `archive/` 內 39 條已證偽實驗未重跑；`requirements.lock` 的 GPU 訓練環境依文件記載。
   en: >-
@@ -63,7 +63,7 @@ outcome:
     **0.7659**（同閘門重跑 0.7624）。3 源優於 2 源以 1,000 次 bootstrap 支撐：Δ +0.0068、
     95% CI [+0.0019, +0.0122]、P(Δ>0) = 0.9950。提交檔 `submission_3src_wbf.csv`（2,092 張、209,200 列）
     的 SHA256 寫死在腳本且偵測到覆寫即拒絕，上傳後 Kaggle 測試集成績 0.7416315。
-    約 11 GB 影像與 1.94 GB 權重不進 Git，改放 Hugging Face；42 項 torch-free 測試在雙 OS CI 全綠，
+    約 11 GB 影像與 1.94 GB 權重不進 Git，改放 Hugging Face；43 項 torch-free 測試在雙 OS CI 全綠，
     成果另以零依賴的免費靜態結果板展示。本倉不主張名次，只主張每個數字都對應到一個檔案或腳本。
   en: >-
     On the 1,512-image validation split the three single models reach macro mAP@0.5 of
