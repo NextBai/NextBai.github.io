@@ -88,7 +88,7 @@ role:
     three-layer architecture decisions, training all seven sub-models, the fusion, the evaluation protocol,
     the evidence chain and the release were all done personally; other participants are referred to by rank
     only, never by personal identifier.
-stack: [PyTorch, Ultralytics YOLO26l, RAD-DINO, ensemble-boxes, scikit-learn, pydicom, pytest, GitHub Actions]
+stack: [PyTorch, Ultralytics YOLO26l (ultralytics 8.4.83), RAD-DINO, ensemble-boxes, scikit-learn, pydicom, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/vinbigdata-cxr-detection

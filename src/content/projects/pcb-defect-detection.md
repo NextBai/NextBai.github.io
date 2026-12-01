@@ -7,9 +7,9 @@ tier: T3
 evidence: research-claim
 evidenceNote:
   zh: >-
-    研究宣稱層級。2026-11-30 查證：headline mAP@0.5:0.95 = 0.5397 來自 `inference/infer/class_names.json` 記錄的 3 seed（0/1/2）端到端 pycocotools 重評，與該檔九類 per-class AP 平均 ≈0.5393 自洽；0.5411 則是訓練日誌 v11a epoch 9 的 EMA 峰值，屬另一種測量，不可混用。三個 seed 的 std = 0.0 出自評估端固定 seed 的確定性，不代表模型穩定性，且逐筆 `eval_results.json` 未保留，故 0.5397 屬彙總層級驗證。YOLO26x 0.4896 基線與 13 項初步測試（其中 11 項列表於 `docs/results.md` 4.3）因 run 目錄不在封裝內，列為未驗證，且多數未跑至收斂，不得寫成已證明無效。
+    研究宣稱層級。2026-11-30 查證：headline mAP@0.5:0.95 = 0.5397 來自 `inference/infer/class_names.json` 記錄的 3 seed（0/1/2）端到端 pycocotools 重評，與該檔九類 per-class AP 平均 ≈0.5393 自洽；0.5411 則是訓練日誌 v11a epoch 9 的 EMA 峰值，屬另一種測量，不可混用。三個 seed 的 std = 0.0 出自評估端固定 seed 的確定性，不代表模型穩定性，且逐筆 `eval_results.json` 未保留，故 0.5397 屬彙總層級驗證。YOLO26x 0.4896 基線與 13 項初步測試（其中 11 項列表於 `docs/results.md` 4.3）因 run 目錄不在封裝內，列為未驗證，且多數未跑至收斂，不得寫成已證明無效。結構性敘事的證據分級另計：輸入 640 × 640 由 `inference/infer/class_names.json` 的 `input_resolution` 直接支持；「sub-20 像素、中位數框寬約 21 像素」與「不平衡從 4.9 倍壓到約 1.1 倍」屬作者紀錄——公開發布樹只留得下 `docs/results.md` 3（73% 漏檢歸因 sub-20 目標，註明無留存腳本可重算）與 `src/data/augment.py --self-test` 的「再平衡後不平衡 < 2.0」斷言。
   en: >-
-    Research-claim tier. Checked 2026-11-30: the headline mAP@0.5:0.95 = 0.5397 comes from the 3-seed (0/1/2) end-to-end pycocotools re-evaluation recorded in `inference/infer/class_names.json` and is self-consistent with that file's nine per-class APs (mean ≈0.5393); 0.5411 is instead the training-log EMA peak at epoch 9 of run v11a, a different measurement that must not be substituted. The zero standard deviation across seeds reflects evaluation-side determinism, not model stability, and the per-image `eval_results.json` was not preserved, so 0.5397 is verified at the aggregate level. The YOLO26x 0.4896 baseline and the thirteen archived preliminary probes (eleven of them tabled in `docs/results.md` §4.3) have no run directories in the bundle, so they stay unverified and may not be quoted as proven dead ends.
+    Research-claim tier. Checked 2026-11-30: the headline mAP@0.5:0.95 = 0.5397 comes from the 3-seed (0/1/2) end-to-end pycocotools re-evaluation recorded in `inference/infer/class_names.json` and is self-consistent with that file's nine per-class APs (mean ≈0.5393); 0.5411 is instead the training-log EMA peak at epoch 9 of run v11a, a different measurement that must not be substituted. The zero standard deviation across seeds reflects evaluation-side determinism, not model stability, and the per-image `eval_results.json` was not preserved, so 0.5397 is verified at the aggregate level. The YOLO26x 0.4896 baseline and the thirteen archived preliminary probes (eleven of them tabled in `docs/results.md` §4.3) have no run directories in the bundle, so they stay unverified and may not be quoted as proven dead ends. The structural narrative is graded separately: the 640x640 input is directly attested by `input_resolution` in `inference/infer/class_names.json`, whereas the "sub-20 px defects, ~21 px median box width" and "imbalance compressed from 4.9x to about 1.1x" phrasings are author records — the published tree only carries `docs/results.md` §3 (73 % of misses attributed to sub-20 px targets, flagged as having no retained script to recompute) and the `src/data/augment.py --self-test` assertion that rebalancing leaves imbalance below 2.0.
 year: 2026
 title: PCB Defect Detection (RF-DETR-L)
 tagline:
@@ -19,9 +19,9 @@ tagline:
     Nine-class PCB surface-defect detection for tiny objects, with an honest ablation trail.
 problem:
   zh: >-
-    PCB 瑕疵常小於 30 像素且類別外觀高度相似（例如 spurious copper 與 short circuit），226×226 原圖的中位數框寬只有約 21 像素，一般偵測器在此尺度的 mAP@0.5:0.95 天花板很低。
+    PCB 瑕疵常少於 20 像素且類別外觀高度相似（例如 spurious copper 與 short circuit），226×226 原圖的中位數框寬只有約 21 像素，一般偵測器在此尺度的 mAP@0.5:0.95 天花板很低。
   en: >-
-    PCB defects are often under 30 pixels and visually similar across classes (spurious copper versus short circuit); the median box width in the 226x226 source images is about 21 pixels, which structurally caps mAP@0.5:0.95 for conventional detectors.
+    PCB defects are often under 20 pixels and visually similar across classes (spurious copper versus short circuit); the median box width in the 226x226 source images is about 21 pixels, which structurally caps mAP@0.5:0.95 for conventional detectors.
 approach:
   zh: >-
     採用 RF-DETR-L（Roboflow，ICLR 2026）在 640 解析度上做三階段接力微調（v8 → v9 → v11a，lr 5e-5、11 epochs、每 epoch 748 步），接力只載入 `checkpoint_best_ema.pth` 的模型權重而非 optimizer state，以繞開 bf16 與 fused-Adam 的 dtype 不相容。資料端以 CLAHE、gamma 與雜訊做 copy-paste 增強，把類別不平衡從 4.9 倍壓到約 1.1 倍。
@@ -37,7 +37,7 @@ role:
     團隊專題，本人負責模型訓練鏈、評估協定與公開發布（含資料集授權查核：DsPCBSD+ 為 Figshare CC BY 4.0，須署名）。其他組員貢獻未在此宣稱。
   en: >-
     Team project; my scope was the training chain, the evaluation protocol and the publication work, including verifying dataset licensing (DsPCBSD+ is CC BY 4.0 on Figshare, attribution required). Teammate contributions are not claimed here.
-stack: [Python, RF-DETR, PyTorch, COCO, pycocotools, Flask, pytest, GitHub Actions]
+stack: [Python, RF-DETR-Large (rfdetr 1.8.3), PyTorch, COCO, pycocotools, Flask, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/pcb-defect-detection

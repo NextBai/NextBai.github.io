@@ -83,7 +83,7 @@ role:
     Team competition entry; my scope was the detection chain — the data pipeline, three-model training,
     the WBF fusion protocol, the evaluator self-consistency gates and the publication work. Advisers and
     collaborators are named by role rather than identifier, and teammate contributions are not claimed here.
-stack: [Python, PyTorch, D-FINE, EdgeCrafter, RF-DETR, ensemble-boxes, pycocotools, pytest, GitHub Actions]
+stack: [Python, PyTorch, D-FINE-X, EdgeCrafter-X, RF-DETR-L (rfdetr 1.9.3), ensemble-boxes, pycocotools, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/seatrash-marine-debris

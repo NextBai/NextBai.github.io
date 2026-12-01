@@ -37,7 +37,7 @@ role:
     專題項目，本人負責模型訓練、評估重跑與公開發布工程（測試隔離、CI、雙語文件與權重分發）。
   en: >-
     Project role: model training, re-running the evaluation, and the publication engineering (test isolation, CI, bilingual documentation, weight distribution).
-stack: [PyTorch, transformers, PEFT/LoRA, Rad-DINO, Flask, pytest, GitHub Actions]
+stack: [PyTorch, transformers, PEFT/LoRA, Rad-DINO (ViT-B/14), Flask, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chest-xray-radlora

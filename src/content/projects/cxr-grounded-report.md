@@ -37,7 +37,7 @@ role:
     團隊專題，本人負責推論管線實作、評估重算與公開佈局（權重改由 Hugging Face 分發，倉庫僅留 SHA256 與取得指令）。其他模組屬其他組員的工作，不在本項宣稱範圍。
   en: >-
     Team project; my scope was the inference pipeline, recomputing the evaluation, and the publication layout (weights moved to Hugging Face, repository keeps only SHA256 plus fetch commands). Other modules were built by teammates and are not claimed here.
-stack: [PyTorch, Rad-DINO, CURE, MedGemma, scikit-learn, Flask, pytest, GitHub Actions]
+stack: [PyTorch, Rad-DINO (ViT-B/14), MedGemma-4B-it, CURE, scikit-learn, Flask, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/cxr-grounded-report
