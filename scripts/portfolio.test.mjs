@@ -110,7 +110,8 @@ test('public-repo projects link their own NextBai repository, private ones link 
 });
 
 test('no project content references a repository outside the public allowlist', () => {
-  // 對外足跡收斂到 6 個公開倉庫（2026-11-29 Phase 4）；2026-12-01 加入三個研究公開倉與其權重倉
+  // 對外足跡收斂到 6 個公開倉庫（2026-11-29 Phase 4）；2026-12-01 加入三個研究公開倉與其權重倉，
+  // 同日再補上海廢偵測與胸腔 X 光偵測兩倉，研究線五倉至此全數對外。
   const PUBLIC_REPOS = [
     'https://github.com/NextBai/NextBai',
     'https://github.com/NextBai/NextBai.github.io',
@@ -121,9 +122,11 @@ test('no project content references a repository outside the public allowlist', 
     'https://github.com/NextBai/chest-xray-radlora',
     'https://github.com/NextBai/cxr-grounded-report',
     'https://github.com/NextBai/pcb-defect-detection',
+    'https://github.com/NextBai/seatrash-marine-debris',
+    'https://github.com/NextBai/vinbigdata-cxr-detection',
   ];
-  // 權重一律走 Hugging Face 免費公開儲存，不进 Git 倉庫
-  // 2026-12-01：加入免費 Static Space 展示面（`/spaces/LawrenceBai/…`），同樣是本人擁有且公開的去处
+  // 權重一律走 Hugging Face 免費公開儲存，不會進入 Git 倉庫
+  // 2026-12-01：加入免費 Static Space 展示面（`/spaces/LawrenceBai/…`），同樣是本人擁有且公開的去處
   const PUBLIC_MODEL_HOSTS = [
     'https://huggingface.co/LawrenceBai/',
     'https://huggingface.co/spaces/LawrenceBai/',
