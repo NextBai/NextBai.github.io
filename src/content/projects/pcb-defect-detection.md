@@ -7,9 +7,9 @@ tier: T3
 evidence: research-claim
 evidenceNote:
   zh: >-
-    研究宣稱層級。2026-11-30 查證：headline mAP@0.5:0.95 = 0.5397 來自 `inference/infer/class_names.json` 記錄的 3 seed（0/1/2）端到端 pycocotools 重評，與該檔九類 per-class AP 平均 ≈0.5393 自洽；0.5411 則是訓練日誌 v11a epoch 9 的 EMA 峰值，屬另一種測量，不可混用。三個 seed 的 std = 0.0 出自評估端固定 seed 的確定性，不代表模型穩定性，且逐筆 `eval_results.json` 未保留，故 0.5397 屬彙總層級驗證。YOLO26x 0.4896 基線與 13 項早期失敗實驗因 run 目錄不在封裝內，列為未驗證。
+    研究宣稱層級。2026-11-30 查證：headline mAP@0.5:0.95 = 0.5397 來自 `inference/infer/class_names.json` 記錄的 3 seed（0/1/2）端到端 pycocotools 重評，與該檔九類 per-class AP 平均 ≈0.5393 自洽；0.5411 則是訓練日誌 v11a epoch 9 的 EMA 峰值，屬另一種測量，不可混用。三個 seed 的 std = 0.0 出自評估端固定 seed 的確定性，不代表模型穩定性，且逐筆 `eval_results.json` 未保留，故 0.5397 屬彙總層級驗證。YOLO26x 0.4896 基線與 13 項初步測試（其中 11 項列表於 `docs/results.md` 4.3）因 run 目錄不在封裝內，列為未驗證，且多數未跑至收斂，不得寫成已證明無效。
   en: >-
-    Research-claim tier. Checked 2026-11-30: the headline mAP@0.5:0.95 = 0.5397 comes from the 3-seed (0/1/2) end-to-end pycocotools re-evaluation recorded in `inference/infer/class_names.json` and is self-consistent with that file's nine per-class APs (mean ≈0.5393); 0.5411 is instead the training-log EMA peak at epoch 9 of run v11a, a different measurement that must not be substituted. The zero standard deviation across seeds reflects evaluation-side determinism, not model stability, and the per-image `eval_results.json` was not preserved, so 0.5397 is verified at the aggregate level. The YOLO26x 0.4896 baseline and 13 early failed experiments have no run directories in the bundle and are marked unverified.
+    Research-claim tier. Checked 2026-11-30: the headline mAP@0.5:0.95 = 0.5397 comes from the 3-seed (0/1/2) end-to-end pycocotools re-evaluation recorded in `inference/infer/class_names.json` and is self-consistent with that file's nine per-class APs (mean ≈0.5393); 0.5411 is instead the training-log EMA peak at epoch 9 of run v11a, a different measurement that must not be substituted. The zero standard deviation across seeds reflects evaluation-side determinism, not model stability, and the per-image `eval_results.json` was not preserved, so 0.5397 is verified at the aggregate level. The YOLO26x 0.4896 baseline and the thirteen archived preliminary probes (eleven of them tabled in `docs/results.md` §4.3) have no run directories in the bundle, so they stay unverified and may not be quoted as proven dead ends.
 year: 2026
 title: PCB Defect Detection (RF-DETR-L)
 tagline:
@@ -29,9 +29,9 @@ approach:
     RF-DETR-L (Roboflow, ICLR 2026) at 640 resolution, trained through a three-stage relay (v8 to v9 to v11a, lr 5e-5, 11 epochs, 748 steps per epoch). Each stage resumes from weights only, not optimiser state, to dodge the bf16 plus fused-Adam dtype incompatibility. The data side uses CLAHE, gamma and noise plus copy-paste augmentation to compress class imbalance from 4.9x to about 1.1x.
 outcome:
   zh: >-
-    mAP@0.5:0.95 = 0.5397、mAP@0.5 = 0.8677、mAP@0.75 = 0.5710；類別從 HB 0.8321 到 SP 0.4025。最後一階段（v9→v11a）只帶來 +0.0008 的增益，真正的躍進來自換架構與解析度、以及修掉 COCO `file_name` 必須是 `images/<basename>` 的 bug；SAHI 切片反而讓 mAP 掉 23%。公開倉庫 20 項測試通過（訓練端 7＋推論端 13，CI 雙 job 全綠），權重改由 Hugging Face Hosting，倉庫不含影像與權重；成果另以零依賴、中英可切換的免費靜態結果板展示。
+    mAP@0.5:0.95 = 0.5397、mAP@0.5 = 0.8677、mAP@0.75 = 0.5710；類別從 HB 0.8321 到 SP 0.4025。最後一階段（v9→v11a）只帶來 +0.0008 的增益，真正的躍進來自換架構與解析度、以及修掉 COCO `file_name` 必須是 `images/<basename>` 的 bug；SAHI 切片反而讓 mAP 掉 23%。公開倉庫 22 項測試通過（核心 9＋推論端 13，CI 雙 job 全綠），權重改由 Hugging Face Hosting，倉庫不含影像與權重；成果另以零依賴、中英可切換的免費靜態結果板展示。
   en: >-
-    mAP@0.5:0.95 = 0.5397, mAP@0.5 = 0.8677, mAP@0.75 = 0.5710, with per-class AP from 0.8321 (HB) down to 0.4025 (SP). The final relay stage added only +0.0008; the real gains came from changing architecture and resolution and from fixing the COCO `file_name` prefix bug, while SAHI slicing cost 23% mAP. The public repository passes 20 tests (7 training-side plus 13 inference-side, both CI jobs green), the checkpoint is hosted on Hugging Face, and Git contains neither images nor weights; the results are also shown on a dependency-free, bilingual static board.
+    mAP@0.5:0.95 = 0.5397, mAP@0.5 = 0.8677, mAP@0.75 = 0.5710, with per-class AP from 0.8321 (HB) down to 0.4025 (SP). The final relay stage added only +0.0008; the real gains came from changing architecture and resolution and from fixing the COCO `file_name` prefix bug, while SAHI slicing cost 23% mAP. The public repository passes 22 tests (9 core plus 13 inference-side, both CI jobs green), the checkpoint is hosted on Hugging Face, and Git contains neither images nor weights; the results are also shown on a dependency-free, bilingual static board.
 role:
   zh: >-
     團隊專題，本人負責模型訓練鏈、評估協定與公開發布（含資料集授權查核：DsPCBSD+ 為 Figshare CC BY 4.0，須署名）。其他組員貢獻未在此宣稱。
