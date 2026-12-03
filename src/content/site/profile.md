@@ -34,6 +34,8 @@ links:
     url: https://scholar.google.com/citations?user=9VRL85sAAAAJ
   - label: { zh: ORCID, en: ORCID }
     url: https://orcid.org/0009-0006-3031-2373
+  - label: { zh: OpenReview, en: OpenReview }
+    url: https://openreview.net/profile?id=~TUNG-CHU_BAI1
   - label: { zh: LinkedIn, en: LinkedIn }
     url: https://www.linkedin.com/in/xiaobai1221/
   - label: { zh: Hugging Face, en: Hugging Face }
