@@ -25,6 +25,6 @@ const href = useTranslatedPath(`/projects/${data.slug}/`, lang);
   <TagList tags={data.stack} label={labels.common.topics} />
   <div class="card-links">
     <a href={href}>{labels.common.viewProject}</a>
-    {data.links[0] && <a href={data.links[0].url} target="_blank" rel="noreferrer">{labels.common.sourceCode}</a>}
+    {data.links[0] && <a href={data.links[0].url} target="_blank" rel="noreferrer">{data.links[0].label[lang]}</a>}
   </div>
 </article>
