@@ -1,9 +1,9 @@
 ---
 slug: pcb-defect-detection
-featured: false
+featured: true
 category: research
 status: research-prototype
-tier: T3
+tier: T2
 evidence: research-claim
 evidenceNote:
   zh: >-

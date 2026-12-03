@@ -62,7 +62,7 @@ test('site content matches the approved inventory counts', () => {
   assert.equal(entries('projects').length, 11);
   assert.equal(entries('timeline').length, 5);
   assert.equal(entries('publications').filter(({ data }) => data.featured).length, 5);
-  assert.equal(entries('projects').filter(({ data }) => data.featured).length, 4);
+  assert.equal(entries('projects').filter(({ data }) => data.featured).length, 3);
 });
 
 test('every publication and project has complete bilingual copy', () => {

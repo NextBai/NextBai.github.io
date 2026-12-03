@@ -1,9 +1,9 @@
 ---
 slug: bloomwareapp
-featured: true
+featured: false
 category: team
 status: team-project
-tier: T2
+tier: T3
 evidence: research-claim
 evidenceNote:
   zh: 團隊專題。倉庫已於 2026-11-29 轉為私有，程式碼不在公開倉庫檢視，因此本頁不附 GitHub 連結；敘述取自團隊文件與期末成果，2026-11-29 未在本機啟動服務，也未取得團隊對授權與成果歸屬的正式確認，因此以研究宣稱呈現。
