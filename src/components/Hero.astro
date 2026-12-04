@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import portrait from '../assets/portrait.jpg';
 import { ui } from '../i18n/ui';
 import { useTranslatedPath, type Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 interface Props { lang: Lang; site: CollectionEntry<'site'> }
 const { lang, site } = Astro.props;
@@ -12,7 +13,10 @@ const data = site.data;
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">{data.role[lang]}</p>
+      <p class="hero-eyebrow">
+        <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+        <span>{data.role[lang]}</span>
+      </p>
       <h1>{data.name[lang]}</h1>
       <p class="hero-tagline">{data.tagline[lang]}</p>
       <ul class="hero-interests">
@@ -20,13 +24,25 @@ const data = site.data;
       </ul>
       <p class="hero-bio">{data.bio[lang]}</p>
       <div class="hero-actions">
-        <a class="button button-primary" href={useTranslatedPath('/publications/', lang)}>{ui[lang].nav.publications}</a>
-        <a class="button button-secondary" href={useTranslatedPath('/projects/', lang)}>{ui[lang].nav.projects}</a>
+        <a class="button button-primary" href={useTranslatedPath('/projects/', lang)}>
+          <span>{ui[lang].nav.projects}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a class="button button-secondary" href={useTranslatedPath('/publications/', lang)}>
+          <span>{ui[lang].nav.publications}</span>
+        </a>
       </div>
       <SocialLinks lang={lang} links={data.links} />
     </div>
     <div class="hero-portrait">
-      <Image src={portrait} alt={lang === 'zh' ? '白東衢個人肖像' : 'Portrait of Tung-Chu Bai'} widths={[480, 720, 960]} sizes="(max-width: 767px) 80vw, 380px" />
+      <figure class="portrait-mat">
+        <div class="portrait-frame">
+          <Image src={portrait} alt={lang === 'zh' ? '白東衢個人肖像' : 'Portrait of Lawrence Bai'} widths={[480, 720, 960]} sizes="(max-width: 767px) 80vw, 380px" />
+        </div>
+        <figcaption class="portrait-meta">
+          <span>{lang === 'zh' ? '臺灣 · 電腦視覺與模型評估' : 'Taiwan · Computer Vision & Evaluation'}</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>

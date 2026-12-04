@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
+import TagList from './TagList.astro';
+interface Props { lang: Lang; entry: CollectionEntry<'writing'>; featured?: boolean }
+const { lang, entry, featured = false } = Astro.props;
+const data = entry.data;
+---
+<article class:list={['project-card', 'writing-card', featured && 'writing-card--featured']}>
+  <div class="writing-card-body">
+    <div class="project-card-top">
+      <span class="eyebrow eyebrow--icon">
+        <Icon name="book-open" size={13} />
+        <span>{lang === 'zh' ? '文章' : 'Writing'}</span>
+      </span>
+      <span class="writing-date">{data.date}</span>
+    </div>
+    <h3>
+      <a href={data.urls[lang]} target="_blank" rel="noreferrer">{data.title[lang]}</a>
+    </h3>
+    <p class="project-tagline">{data.summary[lang]}</p>
+    <TagList tags={data.tags} label={lang === 'zh' ? '主題' : 'Topics'} />
+  </div>
+  <div class="writing-card-actions">
+    <a class={featured ? 'button button-secondary' : 'card-link-primary'} href={data.urls[lang]} target="_blank" rel="noreferrer">
+      <Icon name="medium" size={15} />
+      <span>{lang === 'zh' ? '在 Medium 閱讀' : 'Read on Medium'}</span>
+      <Icon name="arrow-up-right" size={14} />
+    </a>
+  </div>
+</article>

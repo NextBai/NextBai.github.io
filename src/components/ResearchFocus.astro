@@ -1,21 +1,27 @@
 ---
 import type { Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const items = lang === 'zh' ? [
-  { title: '多模態手語辨識', text: '結合影像、骨架與語言模型，研究智慧眼鏡上的即時手語互動。' },
-  { title: '胸腔 X 光分析', text: '探索報告生成、特徵蒸餾與凍結基礎模型的高效微調。' },
-  { title: '可靠模型適應', text: '關注標籤噪聲、可靠性估計與資源受限情境中的模型部署。' },
+  { icon: 'layers', title: '多模態手語辨識', text: '結合影像、骨架與語言模型，研究智慧眼鏡上的即時手語互動。' },
+  { icon: 'scan', title: '胸腔 X 光分析', text: '探索報告生成、特徵蒸餾與凍結基礎模型的高效微調。' },
+  { icon: 'shield', title: '可靠模型適應', text: '關注標籤噪聲、可靠性估計與資源受限情境中的模型部署。' },
 ] : [
-  { title: 'Multimodal sign language', text: 'Combining vision, skeletal features, and language models for real-time smart-glasses interaction.' },
-  { title: 'Chest X-ray analysis', text: 'Exploring report generation, feature distillation, and efficient adaptation of frozen foundation models.' },
-  { title: 'Reliable model adaptation', text: 'Studying label noise, reliability estimation, and deployment under resource constraints.' },
+  { icon: 'layers', title: 'Multimodal sign language', text: 'Combining vision, skeletal features, and language models for real-time smart-glasses interaction.' },
+  { icon: 'scan', title: 'Chest X-ray analysis', text: 'Exploring report generation, feature distillation, and efficient adaptation of frozen foundation models.' },
+  { icon: 'shield', title: 'Reliable model adaptation', text: 'Studying label noise, reliability estimation, and deployment under resource constraints.' },
 ];
 ---
 <div class="research-grid">
   {items.map((item, index) => (
     <article class="research-card">
-      <span class="research-index">0{index + 1}</span>
+      <div class="research-card-top">
+        <span class="research-index">0{index + 1}</span>
+        <span class="research-icon">
+          <Icon name={item.icon} size={18} />
+        </span>
+      </div>
       <h3>{item.title}</h3>
       <p>{item.text}</p>
     </article>

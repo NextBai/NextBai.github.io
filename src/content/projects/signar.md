@@ -10,6 +10,10 @@ evidenceNote:
   en: On 2026-12-03, one test clip produced predictions for a single window and a second clip returned no recognition result. This check covered the inference pipeline. Accuracy awaits independent evaluation.
 year: 2025
 title: SignAR
+highlight:
+  value: '15-Class'
+  label: { zh: '即時手語辨識 Demo', en: 'Live Sign Recognition Demo' }
+  detail: { zh: 'MediaPipe + BiGRU · HF Space 部署', en: 'MediaPipe + BiGRU · Deployed on HF' }
 tagline:
   zh: 上傳手語短片，查看 15 類模型的候選詞與信心度。
   en: Upload a short sign-language video to see candidate words and confidence scores from a 15-class model.

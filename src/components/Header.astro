@@ -1,6 +1,7 @@
 ---
 import { ui } from '../i18n/ui';
 import { useTranslatedPath, type Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 interface Props { lang: Lang; currentPath: string }
 const { lang, currentPath } = Astro.props;
@@ -14,11 +15,12 @@ const items = [
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={useTranslatedPath('/', lang)} aria-label={lang === 'zh' ? '白東衢首頁' : 'Tung-Chu Bai homepage'}>
-      <span class="brand-mark">白</span>
-      <span>{lang === 'zh' ? '白東衢' : 'Tung-Chu Bai'}</span>
+    <a class="brand" href={useTranslatedPath('/', lang)} aria-label={lang === 'zh' ? '白東衢首頁' : 'Lawrence Bai homepage'}>
+      <span class="brand-seal" aria-hidden="true"></span>
+      <span class="brand-name">{lang === 'zh' ? '白東衢' : 'Lawrence Bai'}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <Icon name="menu" size={18} />
       <span class="nav-toggle-label">{lang === 'zh' ? '選單' : 'Menu'}</span>
     </button>
     <nav id="primary-navigation" class="primary-navigation" aria-label={lang === 'zh' ? '主要導覽' : 'Primary navigation'}>

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
 import TagList from '../../../components/TagList.astro';
 import { supportedLangs, useTranslatedPath, type Lang } from '../../../i18n/utils';
 import { ui } from '../../../i18n/ui';
@@ -18,13 +19,25 @@ const { project, lang } = Astro.props as { project: CollectionEntry<'projects'>;
 const data = project.data;
 const labels = ui[lang];
 ---
-<BaseLayout lang={lang} title={`${data.title} | Tung-Chu Bai`} description={data.tagline[lang]} path={`/${lang}/projects/${data.slug}/`}>
+<BaseLayout lang={lang} title={`${data.title} | Lawrence Bai`} description={data.tagline[lang]} path={`/${lang}/projects/${data.slug}/`}>
   <article class="section container detail-page">
-    <a class="back-link" href={useTranslatedPath('/projects/', lang)}>{labels.common.back}</a>
+    <a class="back-link" href={useTranslatedPath('/projects/', lang)}>
+      <Icon name="arrow-left" size={15} />
+      <span>{labels.common.back}</span>
+    </a>
     <header class="detail-header">
       <p class="eyebrow">{labels.projects.categories[data.category]} · {labels.projects.status[data.status]} · {labels.projects.tierHeading} {data.tier}</p>
       <h1>{data.title}</h1>
       <p class="project-tagline">{data.tagline[lang]}</p>
+      {data.highlight && (
+        <div class="project-metric project-metric--detail">
+          <span class="project-metric-value">{data.highlight.value}</span>
+          <div class="project-metric-meta">
+            <span class="project-metric-label">{data.highlight.label[lang]}</span>
+            {data.highlight.detail && <span class="project-metric-detail">{data.highlight.detail[lang]}</span>}
+          </div>
+        </div>
+      )}
       <TagList tags={data.stack} label={labels.common.topics} />
     </header>
     <aside class="evidence-note" data-evidence={data.evidence}>
@@ -38,7 +51,12 @@ const labels = ui[lang];
       <section><h2>{labels.common.role}</h2><p>{data.role[lang]}</p></section>
     </div>
     <div class="detail-links">
-      {data.links.map((link) => <a class="button button-primary" href={link.url} target="_blank" rel="noreferrer">{link.label[lang]}</a>)}
+      {data.links.map((link) => (
+        <a class="button button-primary" href={link.url} target="_blank" rel="noreferrer">
+          <span>{link.label[lang]}</span>
+          <Icon name="arrow-up-right" size={15} />
+        </a>
+      ))}
     </div>
   </article>
 </BaseLayout>

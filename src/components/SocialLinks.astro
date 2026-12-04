@@ -1,10 +1,28 @@
 ---
 import type { Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
 interface Props { lang: Lang; links: Array<{ label: { zh: string; en: string }; url: string }> }
 const { lang, links } = Astro.props;
+
+function resolveIcon(url: string): string {
+  if (url.includes('github.com')) return 'github';
+  if (url.includes('scholar.google')) return 'scholar';
+  if (url.includes('orcid.org')) return 'orcid';
+  if (url.includes('openreview.net')) return 'openreview';
+  if (url.includes('linkedin.com')) return 'linkedin';
+  if (url.includes('huggingface.co')) return 'huggingface';
+  if (url.includes('medium.com')) return 'medium';
+  if (url.includes('x.com')) return 'x';
+  return 'globe';
+}
 ---
 <ul class="social-links">
   {links.map((link) => (
-    <li><a href={link.url} target="_blank" rel="noreferrer">{link.label[lang]}</a></li>
+    <li>
+      <a class="social-pill" href={link.url} target="_blank" rel="noreferrer">
+        <Icon name={resolveIcon(link.url)} size={15} />
+        <span>{link.label[lang]}</span>
+      </a>
+    </li>
   ))}
 </ul>

@@ -12,6 +12,10 @@ evidenceNote:
     Research-claim tier, with the headline number independently re-run. Re-checked 2026-12-01: macro AUROC 0.8461682051163447 (quoted as 0.8462 throughout the repository) is the `reproduced_mean_auc` field of `eval_reproduce.json` and matches `test_mean_auc` in that run's training record `lora_ab_B_attnpool_g37.json` digit for digit; both JSONs carry per-image arrays and filenames, so they are **not shipped**, and their fields are quoted verbatim in `docs/results.md` §2 — an author-artefact citation rather than something a reader can re-run from the public tree. The three `best.pt` copies share one SHA256. On the published tree 9 core plus 33 inference tests pass locally; the two bridge tests need torch and a real checkpoint, so conftest skips them and the 33 figure excludes them. Not verified: the external comparisons (Rad-DINO official linear probe 0.8354, Ark+ 0.8443) are author-note citations that were not re-checked against primary sources this pass.
 year: 2026
 title: ChestX-ray14 Rad-LoRA
+highlight:
+  value: '0.8462'
+  label: { zh: '官方測試集 Macro AUROC', en: 'Official Test Macro AUROC' }
+  detail: { zh: 'n = 25,596 · Rad-DINO LoRA', en: 'n = 25,596 · Rad-DINO LoRA' }
 tagline:
   zh: >-
     凍結 Rad-DINO 骨幹加 rank-16 LoRA，做 NIH ChestX-ray14 的 14 類多標籤分類。

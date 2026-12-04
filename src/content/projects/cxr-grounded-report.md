@@ -12,6 +12,10 @@ evidenceNote:
     Research-claim tier. File-by-file check on 2026-11-30: the 500-image structural score 78.0% [74.2, 81.4], NORM 92.4%, ABN 63.6% and Gate-Only 76.2% were all recomputed from per-image jsonl, and the McNemar tie between three systems reproduced. The paper's two conflicting tables were reconciled to a single cited set. Documentation drifted from the shipped artefact, though: papers say threshold 0.0425, pos_weight 4.0, AdamW, while the calibration files say 0.0557, 6.0 and sklearn LogisticRegression — published docs now follow the artefact.
 year: 2026
 title: CXR Grounded Report (gate + CURE)
+highlight:
+  value: '78.0%'
+  label: { zh: '500 張結構分', en: '500-Image Structural Score' }
+  detail: { zh: 'Gate-Only 76.2% · 132 項測試', en: 'Gate-Only 76.2% · 132 tests' }
 tagline:
   zh: >-
     兩層式胸部 X 光 ground 報告管線，並把「78% 為何是天花板」寫成文件。

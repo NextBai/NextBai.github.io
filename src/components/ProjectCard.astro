@@ -2,29 +2,74 @@
 import type { CollectionEntry } from 'astro:content';
 import { ui } from '../i18n/ui';
 import { useTranslatedPath, type Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
 import TagList from './TagList.astro';
-interface Props { lang: Lang; project: CollectionEntry<'projects'>; headingLevel?: 2 | 3 }
-const { lang, project, headingLevel = 3 } = Astro.props;
+interface Props { lang: Lang; project: CollectionEntry<'projects'>; headingLevel?: 2 | 3; compact?: boolean }
+const { lang, project, headingLevel = 3, compact = false } = Astro.props;
 const data = project.data;
 const labels = ui[lang];
 const href = useTranslatedPath(`/projects/${data.slug}/`, lang);
+
+const categoryIcon =
+  data.category === 'systems'
+    ? 'terminal'
+    : data.category === 'research'
+      ? 'scan'
+      : data.category === 'creative'
+        ? 'sparkles'
+        : 'layers';
+
+const primaryLink = data.links[0];
+const spaceLink =
+  data.links.slice(1).find((item) => item.url.includes('huggingface.co/spaces/') && item.url.includes('demo')) ??
+  data.links.slice(1).find((item) => item.url.includes('huggingface.co/spaces/'));
 ---
-<article class="project-card" data-category={data.category}>
+<article class:list={['project-card', compact && 'project-card--compact']} data-category={data.category}>
   <div class="project-card-top">
-    <span class="eyebrow">{labels.projects.categories[data.category]}</span>
-    <span>{data.year} · {labels.projects.status[data.status]}</span>
+    <span class="eyebrow eyebrow--icon">
+      <Icon name={categoryIcon} size={13} />
+      <span>{labels.projects.categories[data.category]}</span>
+    </span>
+    <span class="project-meta-status">
+      {data.year} · {data.status === 'deployed' && <span class="status-dot" aria-hidden="true"></span>}{labels.projects.status[data.status]}
+    </span>
   </div>
-  <p class="project-portfolio-labels">
-    <span class="project-tier" title={`${labels.projects.tierHeading} ${data.tier}`}>{labels.projects.tier[data.tier]}</span>
-    <span class="project-evidence" data-evidence={data.evidence}>{labels.projects.evidence[data.evidence]}</span>
-  </p>
+  {!compact && (
+    <p class="project-portfolio-labels">
+      <span class="project-tier" title={`${labels.projects.tierHeading} ${data.tier}`}>{labels.projects.tier[data.tier]}</span>
+      <span class="project-evidence" data-evidence={data.evidence}>{labels.projects.evidence[data.evidence]}</span>
+    </p>
+  )}
   {headingLevel === 2 ? <h2><a href={href}>{data.title}</a></h2> : <h3><a href={href}>{data.title}</a></h3>}
+  {data.highlight && (
+    <div class="project-metric">
+      <span class="project-metric-value">{data.highlight.value}</span>
+      <div class="project-metric-meta">
+        <span class="project-metric-label">{data.highlight.label[lang]}</span>
+        {data.highlight.detail && <span class="project-metric-detail">{data.highlight.detail[lang]}</span>}
+      </div>
+    </div>
+  )}
   <p class="project-tagline">{data.tagline[lang]}</p>
-  <p>{data.approach[lang]}</p>
-  <p class="project-role"><strong>{labels.common.role}:</strong> {data.role[lang]}</p>
-  <TagList tags={data.stack} label={labels.common.topics} />
+  {!compact && <p class="project-approach">{data.approach[lang]}</p>}
+  {!compact && <p class="project-role"><strong>{labels.common.role}:</strong> {data.role[lang]}</p>}
+  <TagList tags={data.stack} label={labels.common.topics} max={compact ? 4 : undefined} />
   <div class="card-links">
-    <a href={href}>{labels.common.viewProject}</a>
-    {data.links[0] && <a href={data.links[0].url} target="_blank" rel="noreferrer">{data.links[0].label[lang]}</a>}
+    <a class="card-link-primary" href={href}>
+      <span>{labels.common.viewProject}</span>
+      <Icon name="arrow-right" size={14} />
+    </a>
+    {primaryLink && (
+      <a href={primaryLink.url} target="_blank" rel="noreferrer">
+        <span>{primaryLink.label[lang]}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    )}
+    {spaceLink && (
+      <a href={spaceLink.url} target="_blank" rel="noreferrer">
+        <span>{spaceLink.label[lang]}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    )}
   </div>
 </article>

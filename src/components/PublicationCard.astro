@@ -3,30 +3,71 @@ import type { CollectionEntry } from 'astro:content';
 import { ui } from '../i18n/ui';
 import { useTranslatedPath, type Lang } from '../i18n/utils';
 import { formatISODate } from '../lib/data';
+import Icon from './Icon.astro';
 import TagList from './TagList.astro';
-interface Props { lang: Lang; publication: CollectionEntry<'publications'>; headingLevel?: 2 | 3 }
-const { lang, publication, headingLevel = 3 } = Astro.props;
+interface Props { lang: Lang; publication: CollectionEntry<'publications'>; headingLevel?: 2 | 3; compact?: boolean }
+const { lang, publication, headingLevel = 3, compact = false } = Astro.props;
 const data = publication.data;
 const labels = ui[lang];
 const href = useTranslatedPath(`/publications/${data.slug}/`, lang);
 ---
-<article class="publication-card">
-  <div class="publication-meta">
-    <span>{data.year}</span>
-    <span class="status-label">{labels.publications.status[data.status]}</span>
-  </div>
-  {headingLevel === 2 ? <h2><a href={href}>{data.title[lang]}</a></h2> : <h3><a href={href}>{data.title[lang]}</a></h3>}
-  <p class="authors">
-    {data.authors.map((author, index) => (
-      <span>{index > 0 && ' · '}{author.isSelf ? <strong>{author.name}</strong> : author.name}</span>
-    ))}
-  </p>
-  <p class="venue">{data.venue[lang]}</p>
-  <p>{data.summary[lang]}</p>
-  <TagList tags={data.tags} label={labels.common.topics} />
-  <div class="card-links">
-    <a href={href}>{labels.common.viewPaper}</a>
-    {data.links[0] && <a href={data.links[0].url} target="_blank" rel="noreferrer">{data.links[0].label[lang]}</a>}
-  </div>
+<article class:list={['publication-card', compact && 'publication-card--compact']}>
+  {compact ? (
+    <>
+      <div class="pub-compact-year">{data.year}</div>
+      <div class="pub-compact-main">
+        <div class="pub-compact-top">
+          <span class="status-label">{labels.publications.status[data.status]}</span>
+          <span class="venue">{data.venue[lang]}</span>
+        </div>
+        {headingLevel === 2 ? <h2><a href={href}>{data.title[lang]}</a></h2> : <h3><a href={href}>{data.title[lang]}</a></h3>}
+        <p class="authors">
+          {data.authors.map((author, index) => (
+            <span>{index > 0 && ' · '}{author.isSelf ? <strong>{author.name}</strong> : author.name}</span>
+          ))}
+        </p>
+      </div>
+      <div class="pub-compact-links">
+        <a class="card-link-primary" href={href}>
+          <span>{labels.common.viewPaper}</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+        {data.links[0] && (
+          <a href={data.links[0].url} target="_blank" rel="noreferrer">
+            <span>{data.links[0].label[lang]}</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        )}
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="publication-meta">
+        <span>{data.year}</span>
+        <span class="status-label">{labels.publications.status[data.status]}</span>
+      </div>
+      {headingLevel === 2 ? <h2><a href={href}>{data.title[lang]}</a></h2> : <h3><a href={href}>{data.title[lang]}</a></h3>}
+      <p class="authors">
+        {data.authors.map((author, index) => (
+          <span>{index > 0 && ' · '}{author.isSelf ? <strong>{author.name}</strong> : author.name}</span>
+        ))}
+      </p>
+      <p class="venue">{data.venue[lang]}</p>
+      <p class="pub-summary">{data.summary[lang]}</p>
+      <TagList tags={data.tags} label={labels.common.topics} />
+      <div class="card-links">
+        <a class="card-link-primary" href={href}>
+          <span>{labels.common.viewPaper}</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+        {data.links[0] && (
+          <a href={data.links[0].url} target="_blank" rel="noreferrer">
+            <span>{data.links[0].label[lang]}</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+        )}
+      </div>
+    </>
+  )}
   <time datetime={data.date} hidden>{formatISODate(data.date, lang)}</time>
 </article>

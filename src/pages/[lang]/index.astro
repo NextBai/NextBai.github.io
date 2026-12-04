@@ -2,15 +2,17 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
+import Icon from '../../components/Icon.astro';
 import ResearchFocus from '../../components/ResearchFocus.astro';
 import PublicationCard from '../../components/PublicationCard.astro';
 import ProjectsGrid from '../../components/ProjectsGrid.astro';
+import WritingCard from '../../components/WritingCard.astro';
 import Timeline from '../../components/Timeline.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import { supportedLangs, useTranslatedPath, type Lang } from '../../i18n/utils';
 import { ui } from '../../i18n/ui';
-import { getFeaturedPublications, getFeaturedProjects, getSite, getTimeline } from '../../lib/content';
+import { getFeaturedPublications, getHomeProjects, getSite, getTimeline, getWriting } from '../../lib/content';
 
 export const getStaticPaths = (() => {
   return supportedLangs.map((lang) => ({ params: { lang } }));
@@ -20,38 +22,68 @@ const lang = Astro.params.lang as Lang;
 const labels = ui[lang];
 const site = await getSite();
 const publications = await getFeaturedPublications();
-const projects = await getFeaturedProjects();
+const projects = await getHomeProjects();
+const writing = await getWriting();
 const timeline = await getTimeline();
 const path = `/${lang}/`;
 ---
 <BaseLayout lang={lang} title={`${site.data.name[lang]} | ${site.data.role[lang]}`} description={site.data.tagline[lang]} path={path}>
   <Hero lang={lang} site={site} />
-  <section class="section container" aria-labelledby="research-title">
-    <SectionHeading id="research-title" eyebrow={labels.common.research} title={labels.home.research} />
-    <ResearchFocus lang={lang} />
-  </section>
-  <section class="section section-alt" aria-labelledby="publications-title">
-    <div class="container">
-      <SectionHeading id="publications-title" eyebrow={labels.common.selectedWork} title={labels.home.selectedPublications} />
-      <div class="publications-list">
-        {publications.map((publication) => <PublicationCard lang={lang} publication={publication} />)}
-      </div>
-      <p class="section-more"><a href={useTranslatedPath('/publications/', lang)}>{labels.nav.publications}</a></p>
-    </div>
-  </section>
+
   <section class="section container" aria-labelledby="projects-title">
     <SectionHeading id="projects-title" eyebrow={labels.common.work} title={labels.home.selectedProjects} />
-    <ProjectsGrid lang={lang} projects={projects} />
+    <ProjectsGrid lang={lang} projects={projects} compact />
+    <p class="section-more">
+      <a class="more-link" href={useTranslatedPath('/projects/', lang)}>
+        <span>{lang === 'zh' ? '查看全部專案' : 'View all projects'}</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </p>
   </section>
-  <section class="section section-alt" aria-labelledby="timeline-title">
+
+  {writing.length > 0 && (
+    <section class="section section-alt" aria-labelledby="writing-title">
+      <div class="container">
+        <SectionHeading id="writing-title" eyebrow={labels.common.writing} title={labels.home.writing} />
+        <div class:list={['writing-grid', writing.length === 1 && 'writing-grid--single']}>
+          {writing.map((entry) => <WritingCard lang={lang} entry={entry} featured={writing.length === 1} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section container" aria-labelledby="publications-title">
+    <SectionHeading id="publications-title" eyebrow={labels.common.selectedWork} title={labels.home.selectedPublications} />
+    <div class="publications-list publications-list--compact">
+      {publications.map((publication) => <PublicationCard lang={lang} publication={publication} compact />)}
+    </div>
+    <p class="section-more">
+      <a class="more-link" href={useTranslatedPath('/publications/', lang)}>
+        <span>{lang === 'zh' ? '查看全部論文' : 'View all publications'}</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </p>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="research-title">
     <div class="container">
-      <SectionHeading id="timeline-title" eyebrow={labels.common.path} title={labels.home.timeline} />
-      <Timeline lang={lang} entries={timeline} />
+      <SectionHeading id="research-title" eyebrow={labels.common.research} title={labels.home.research} />
+      <ResearchFocus lang={lang} />
     </div>
   </section>
-  <section class="section container contact-section" aria-labelledby="contact-title">
-    <SectionHeading id="contact-title" eyebrow={labels.common.connect} title={labels.home.contact} />
-    <p>{lang === 'zh' ? '歡迎透過以下平台聯繫我。' : 'Feel free to connect through the following platforms.'}</p>
-    <SocialLinks lang={lang} links={site.data.links} />
+
+  <section class="section container" aria-labelledby="timeline-title">
+    <SectionHeading id="timeline-title" eyebrow={labels.common.path} title={labels.home.timeline} />
+    <Timeline lang={lang} entries={timeline} />
+  </section>
+
+  <section class="section section-alt contact-section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-card">
+        <SectionHeading id="contact-title" eyebrow={labels.common.connect} title={labels.home.contact} />
+        <p class="contact-lead">{lang === 'zh' ? '歡迎透過以下平台聯繫我或查閱公開程式碼與模型權重。' : 'Connect across code, model weights, papers, and engineering notes.'}</p>
+        <SocialLinks lang={lang} links={site.data.links} />
+      </div>
+    </div>
   </section>
 </BaseLayout>

@@ -27,6 +27,10 @@ evidenceNote:
     recorded CI gap.
 year: 2026
 title: VinBigData Chest X-ray Detection
+highlight:
+  value: '0.274'
+  label: { zh: 'Private mAP@0.4', en: 'Private mAP@0.4' }
+  detail: { zh: '7 源 YOLO26l WBF · 淨增 +23%', en: '7-way YOLO26l WBF · +23% gain' }
 tagline:
   zh: >-
     單一偵測器架構內做七源異質融合：VinBigData 胸腔 X 光異常偵測 private mAP@0.4 0.274。

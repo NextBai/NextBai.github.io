@@ -77,6 +77,11 @@ export const collections = {
       approach: localizedText,
       outcome: localizedText,
       role: localizedText,
+      highlight: z.object({
+        value: z.string().trim().min(1),
+        label: localizedText,
+        detail: localizedText.optional(),
+      }).optional(),
       stack: z.array(z.string()).min(2),
       // 倉庫轉私有後專案可以沒有外部連結，Template 對空清單會略過按鈕
       links: z.array(link).default([]),
@@ -92,6 +97,20 @@ export const collections = {
       title: localizedText,
       organization: localizedText,
       description: localizedText,
+    }),
+  }),
+  writing: defineCollection({
+    loader: glob({ base: './src/content/writing', pattern: '**/*.md' }),
+    schema: z.object({
+      slug: z.string(),
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      title: localizedText,
+      summary: localizedText,
+      urls: z.object({
+        zh: z.string().url(),
+        en: z.string().url(),
+      }),
+      tags: z.array(z.string()).min(1),
     }),
   }),
 };

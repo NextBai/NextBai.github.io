@@ -26,6 +26,10 @@ evidenceNote:
     GPU training environment in `requirements.lock` is taken from the documentation.
 year: 2026
 title: SeaTrash Marine Debris Detection
+highlight:
+  value: '0.7659'
+  label: { zh: '驗證 macro mAP@0.5', en: 'Val macro mAP@0.5' }
+  detail: { zh: '3 源 WBF · 測試提交 0.7416', en: '3-source WBF · Test 0.7416' }
 tagline:
   zh: >-
     三個異質偵測器加權融合打 MDImageNet 34 類海廢：驗證 macro mAP@0.5 0.7659，競賽測試提交 0.7416315。

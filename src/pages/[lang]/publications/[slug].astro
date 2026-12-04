@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
 import TagList from '../../../components/TagList.astro';
 import { getCollection } from 'astro:content';
 import { supportedLangs, useTranslatedPath, type Lang } from '../../../i18n/utils';
@@ -21,7 +22,10 @@ const labels = ui[lang];
 ---
 <BaseLayout lang={lang} title={data.title[lang]} description={data.summary[lang]} path={`/${lang}/publications/${data.slug}/`}>
   <article class="section container detail-page">
-    <a class="back-link" href={useTranslatedPath('/publications/', lang)}>{labels.common.back}</a>
+    <a class="back-link" href={useTranslatedPath('/publications/', lang)}>
+      <Icon name="arrow-left" size={15} />
+      <span>{labels.common.back}</span>
+    </a>
     <header class="detail-header">
       <p class="eyebrow">{data.year} · {labels.publications.status[data.status]}</p>
       <h1>{data.title[lang]}</h1>
@@ -30,7 +34,7 @@ const labels = ui[lang];
           <span>{index > 0 && ', '}{author.isSelf ? <strong>{author.name}</strong> : author.name}</span>
         ))}
       </p>
-      <p>{data.venue[lang]} · <time datetime={data.date}>{formatISODate(data.date, lang)}</time></p>
+      <p class="venue">{data.venue[lang]} · <time datetime={data.date}>{formatISODate(data.date, lang)}</time></p>
     </header>
     <div class="detail-layout">
       <section>
@@ -41,7 +45,14 @@ const labels = ui[lang];
       <aside>
         <h2>{lang === 'zh' ? '連結' : 'Links'}</h2>
         <ul>
-          {data.links.map((link) => <li><a href={link.url} target="_blank" rel="noreferrer">{link.label[lang]}</a></li>)}
+          {data.links.map((link) => (
+            <li>
+              <a href={link.url} target="_blank" rel="noreferrer">
+                <span>{link.label[lang]}</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+          ))}
         </ul>
         <p class="source-note">
           {lang === 'zh' ? '資料來源' : 'Source'}: <a href={data.source.url} target="_blank" rel="noreferrer">{data.source.label[lang]}</a><br />

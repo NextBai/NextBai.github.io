@@ -2,17 +2,17 @@
 slug: profile
 name:
   zh: 白東衢
-  en: Tung-Chu Bai
-publishedName: TUNG-CHU BAI
+  en: Lawrence Bai
+publishedName: Lawrence Bai
 role:
   zh: 國立臺灣海洋大學資訊工程學系碩士生
   en: Master's student in Computer Science and Engineering at National Taiwan Ocean University
 tagline:
-  zh: 以電腦視覺與深度學習，研究更自然的人機互動。
-  en: Building more natural human–computer interaction through computer vision and deep learning.
+  zh: 做電腦視覺與多模態系統，關注模型在真實環境裡是否仍然可靠。
+  en: I build and evaluate computer-vision systems for marine debris, PCB inspection, and medical imaging.
 bio:
-  zh: 白東衢目前就讀於國立臺灣海洋大學資訊工程學系碩士班，畢業於銘傳大學應用人工智慧學系。研究興趣包括電腦視覺、深度學習與機器學習，近期研究涵蓋胸腔 X 光影像分析、自動影像報告生成、模型高效微調與手語辨識。
-  en: Tung-Chu Bai is a master's student in the Department of Computer Science and Engineering at National Taiwan Ocean University and holds a bachelor's degree in Applied Artificial Intelligence from Ming Chuan University. His research interests include computer vision, deep learning, and machine learning. Recent work spans chest X-ray analysis, automated report generation, efficient model adaptation, and sign-language recognition.
+  zh: 白東衢（Lawrence Bai）目前就讀於國立臺灣海洋大學資訊工程學系碩士班，畢業於銘傳大學應用人工智慧學系。研究興趣包括電腦視覺、深度學習與模型評估，近期工作涵蓋胸腔 X 光分析、自動影像報告生成、PCB 缺陷偵測與手語辨識。論文發表使用本名 Tung-Chu Bai。
+  en: Lawrence Bai is a master's student in the Department of Computer Science and Engineering at National Taiwan Ocean University and holds a bachelor's degree in Applied Artificial Intelligence from Ming Chuan University. His work spans chest X-ray analysis, automated report generation, PCB defect detection, and sign-language recognition, with a focus on whether a model still holds up outside the notebook. He publishes under the legal name Tung-Chu Bai.
 location: Taiwan
 researchInterests:
   - { zh: 電腦視覺, en: Computer vision }
@@ -20,13 +20,13 @@ researchInterests:
   - { zh: 機器學習, en: Machine learning }
 skills:
   - group: { zh: 機器學習, en: Machine learning }
-    items: [PyTorch, TensorFlow, LoRA, Model distillation]
+    items: [PyTorch, LoRA, Model evaluation, Weighted box fusion]
   - group: { zh: 電腦視覺, en: Computer vision }
-    items: [MediaPipe, OpenCV, CNN, Vision transformer]
-  - group: { zh: 系統, en: Systems }
-    items: [Flask, Socket.IO, MongoDB]
+    items: [D-FINE, RF-DETR, YOLO, RAD-DINO, OpenCV]
+  - group: { zh: 部署, en: Deployment }
+    items: [ONNX Runtime Web, Hugging Face Spaces, Flask, Gradio]
   - group: { zh: 工具, en: Tools }
-    items: [Python, Git, Arduino]
+    items: [Python, Git, GitHub Actions, pytest]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai
@@ -40,5 +40,9 @@ links:
     url: https://www.linkedin.com/in/xiaobai1221/
   - label: { zh: Hugging Face, en: Hugging Face }
     url: https://huggingface.co/LawrenceBai
+  - label: { zh: Medium, en: Medium }
+    url: https://medium.com/@lawrens.pai
+  - label: { zh: X, en: X }
+    url: https://x.com/Mrwhite1221
 portrait: /images/portrait-960.webp
 ---

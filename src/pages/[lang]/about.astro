@@ -19,13 +19,15 @@ const labels = ui[lang];
   <section class="section container page-intro">
     <SectionHeading id="about-title" level={1} eyebrow={labels.common.profile} title={labels.about.title} />
     <div class="about-grid">
-      <div>
+      <div class="about-panel">
         <h2>{labels.about.biography}</h2>
-        <p>{site.data.bio[lang]}</p>
+        <p class="about-bio">{site.data.bio[lang]}</p>
         <h2>{labels.about.interests}</h2>
-        <ul>{site.data.researchInterests.map((interest) => <li>{interest[lang]}</li>)}</ul>
+        <ul class="hero-interests">
+          {site.data.researchInterests.map((interest) => <li>{interest[lang]}</li>)}
+        </ul>
       </div>
-      <div>
+      <div class="about-panel">
         <h2>{labels.about.education}</h2>
         <Timeline lang={lang} entries={timeline.filter((entry) => entry.data.kind !== 'award')} />
       </div>
@@ -36,12 +38,16 @@ const labels = ui[lang];
         {site.data.skills.map((group) => (
           <article>
             <h3>{group.group[lang]}</h3>
-            <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+            <ul class="tag-list">
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
           </article>
         ))}
       </div>
     </section>
-    <h2>{labels.about.contact}</h2>
-    <SocialLinks lang={lang} links={site.data.links} />
+    <div class="about-contact">
+      <h2>{labels.about.contact}</h2>
+      <SocialLinks lang={lang} links={site.data.links} />
+    </div>
   </section>
 </BaseLayout>

@@ -1,7 +1,10 @@
 ---
-interface Props { tags: string[]; label?: string }
-const { tags, label } = Astro.props;
+interface Props { tags: string[]; label?: string; max?: number }
+const { tags, label, max } = Astro.props;
+const visible = typeof max === 'number' && tags.length > max ? tags.slice(0, max) : tags;
+const extra = typeof max === 'number' && tags.length > max ? tags.length - max : 0;
 ---
 <ul class="tag-list" aria-label={label}>
-  {tags.map((tag) => <li>{tag}</li>)}
+  {visible.map((tag) => <li>{tag}</li>)}
+  {extra > 0 && <li class="tag-more">+{extra}</li>}
 </ul>

@@ -186,21 +186,17 @@ test('both dictionaries label every tier and evidence value', () => {
   }
 });
 
-test('the homepage shows only featured projects, matching the tier rule', () => {
+test('the homepage uses the curated home project list', () => {
   const contentLib = readFileSync(fileURLToPath(new URL('../src/lib/content.ts', import.meta.url)), 'utf8');
   assert.match(
     contentLib,
-    /export async function getFeaturedProjects\(\)/,
-    'lib/content.ts must expose getFeaturedProjects()'
+    /export async function getHomeProjects\(\)/,
+    'lib/content.ts must expose getHomeProjects()'
   );
   const home = readFileSync(fileURLToPath(new URL('../src/pages/[lang]/index.astro', import.meta.url)), 'utf8');
-  assert.match(home, /getFeaturedProjects\(\)/, 'the homepage selected-projects section must use featured projects');
+  assert.match(home, /getHomeProjects\(\)/, 'the homepage selected-projects section must use the curated home list');
+  assert.doesNotMatch(home, /getFeaturedProjects\(\)/, 'the homepage must not depend on the tier-based featured list');
   assert.doesNotMatch(home, /const projects = await getProjects\(\)/, 'the homepage must not list every project');
-  assert.equal(
-    projects.filter((data) => data.featured).length,
-    FLAGSHIP_SLUGS.length,
-    'the homepage count must match the flagship list'
-  );
 });
 
 test('project templates render the evidence label', () => {
