@@ -26,5 +26,23 @@ import '../styles/global.css';
         </p>
       </div>
     </main>
+    <script is:inline>
+      // 舊專案 slug 對應到新名稱；GitHub Pages 以 404.html 承接，前端導向新頁。
+      const legacyProjects = {
+        'seatrash-marine-debris': 'seatrash',
+        'pcb-defect-detection': 'boardeye',
+        'vinbigdata-cxr-detection': 'chesteye',
+        'chest-xray-radlora': 'chesttag',
+        'cxr-grounded-report': 'chestnote',
+        'signar': 'signtalk',
+        'gemini-rag-teaching-assistant': 'course-tutor',
+      };
+      const match = location.pathname.match(/^\/(zh|en)\/projects\/([^/]+)\/?$/);
+      if (match) {
+        const [, lang, slug] = match;
+        const target = legacyProjects[slug];
+        if (target) location.replace(`/${lang}/projects/${target}/`);
+      }
+    </script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 ---
-slug: vinbigdata-cxr-detection
+slug: chesteye
 featured: false
 category: research
 status: research-prototype
@@ -26,7 +26,7 @@ evidenceNote:
     not recomputed; 12 of the 23 skips (`test_yolo_export*.py`) need neither torch nor data and are a
     recorded CI gap.
 year: 2026
-title: VinBigData Chest X-ray Detection
+title: ChestEye — Chest X-ray Detection
 highlight:
   value: '0.274'
   label: { zh: 'Private mAP@0.4', en: 'Private mAP@0.4' }
@@ -95,7 +95,7 @@ role:
 stack: [PyTorch, Ultralytics YOLO26l (ultralytics 8.4.83), RAD-DINO, ensemble-boxes, scikit-learn, pydicom, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
-    url: https://github.com/NextBai/vinbigdata-cxr-detection
+    url: https://github.com/NextBai/chesteye
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }

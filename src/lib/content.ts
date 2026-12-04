@@ -26,12 +26,12 @@ export async function getFeaturedProjects() {
 
 // 求職導向的首頁精選：不受 T2 / T3 分層限制，依敘事順序排列。
 const HOME_PROJECT_SLUGS = [
-  'seatrash-marine-debris',
-  'pcb-defect-detection',
-  'vinbigdata-cxr-detection',
-  'chest-xray-radlora',
-  'cxr-grounded-report',
-  'signar',
+  'seatrash',
+  'boardeye',
+  'chesteye',
+  'chesttag',
+  'chestnote',
+  'signtalk',
 ];
 
 export async function getHomeProjects() {

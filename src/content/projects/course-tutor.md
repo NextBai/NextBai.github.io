@@ -1,5 +1,5 @@
 ---
-slug: gemini-rag-teaching-assistant
+slug: course-tutor
 featured: true
 category: systems
 status: prototype
@@ -9,7 +9,7 @@ evidenceNote:
   zh: 2026-12-03 核對出任務公開作品頁與介面截圖。檢索品質、部署狀態及使用規模仍待驗證。
   en: The public Tasker case and interface screenshots were checked on 2026-12-03. Retrieval quality, deployment status, and usage scale remain unverified.
 year: 2026
-title: Gemini RAG Teaching Assistant
+title: CourseTutor
 tagline:
   zh: 讓學生向課程教材提問，並讓導師上傳教材、查看學習統計。
   en: Course-material Q&A for students, with material uploads and learning statistics for instructors.

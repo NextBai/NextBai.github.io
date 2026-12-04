@@ -1,5 +1,5 @@
 ---
-slug: signar
+slug: signtalk
 featured: true
 category: systems
 status: deployed
@@ -9,7 +9,7 @@ evidenceNote:
   zh: 2026-12-03 在 Hugging Face 測試，人物測試影片完成一個時間窗口的推論，另一份測試影片未產生辨識結果。此測試只驗證推論管線，準確率待獨立評估。
   en: On 2026-12-03, one test clip produced predictions for a single window and a second clip returned no recognition result. This check covered the inference pipeline. Accuracy awaits independent evaluation.
 year: 2025
-title: SignAR
+title: SignTalk
 highlight:
   value: '15-Class'
   label: { zh: '即時手語辨識 Demo', en: 'Live Sign Recognition Demo' }
@@ -32,7 +32,7 @@ role:
 stack: [Python, MediaPipe, MobileNetV3-Large, BiGRU, Gradio]
 links:
   - label: { zh: GitHub, en: GitHub }
-    url: https://github.com/NextBai/SignAR
+    url: https://github.com/NextBai/signtalk
   - label: { zh: 公開 Demo, en: Public demo }
     url: https://huggingface.co/spaces/LawrenceBai/SignAR
 ---

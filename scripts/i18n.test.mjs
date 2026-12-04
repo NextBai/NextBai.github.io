@@ -20,7 +20,7 @@ function assertMatchingKeys(zh, en, prefix = '') {
 }
 
 test('detects supported language from URL', () => {
-  assert.equal(getLangFromUrl(new URL('https://nextbai.github.io/zh/projects/signar/')), 'zh');
+  assert.equal(getLangFromUrl(new URL('https://nextbai.github.io/zh/projects/signtalk/')), 'zh');
   assert.equal(getLangFromUrl(new URL('https://nextbai.github.io/en/publications/')), 'en');
 });
 
@@ -31,7 +31,7 @@ test('falls back to Traditional Chinese for unknown language', () => {
 test('translates homepage and nested routes', () => {
   assert.equal(useTranslatedPath('/', 'zh'), '/zh/');
   assert.equal(useTranslatedPath('/', 'en'), '/en/');
-  assert.equal(useTranslatedPath('/projects/signar/', 'en'), '/en/projects/signar/');
+  assert.equal(useTranslatedPath('/projects/signtalk/', 'en'), '/en/projects/signtalk/');
 });
 
 test('Chinese and English UI dictionaries have identical nested object keys', () => {

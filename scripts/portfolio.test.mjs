@@ -25,7 +25,7 @@ const TIERS = ['T1', 'T2', 'T3', 'T4', 'T5'];
 // 驗證狀態只有兩種：維護狀態由 tier 呈現（T5 歸檔與課程），不重複編碼成第三種證據。
 const EVIDENCE = ['verified', 'research-claim'];
 // 與報告 3.4 節一致：T2 公開旗艦才是首頁精選
-const FLAGSHIP_SLUGS = ['gemini-rag-teaching-assistant', 'pcb-defect-detection', 'signar'];
+const FLAGSHIP_SLUGS = ['boardeye', 'course-tutor', 'signtalk'];
 
 function assertLocalized(value, label) {
   assert.equal(typeof value?.zh, 'string', `${label}.zh must be a string`);
@@ -72,11 +72,11 @@ test('a deployed status is only allowed with verified evidence and a live URL', 
   }
 });
 
-test('SignAR links to its verified Hugging Face demo', () => {
-  const signar = projects.find((data) => data.slug === 'signar');
-  assert.equal(signar.status, 'deployed');
-  assert.equal(signar.evidence, 'verified');
-  assert.ok(signar.links.some(({ url }) => url === 'https://huggingface.co/spaces/LawrenceBai/SignAR'));
+test('SignTalk links to its verified Hugging Face demo', () => {
+  const signtalk = projects.find((data) => data.slug === 'signtalk');
+  assert.equal(signtalk.status, 'deployed');
+  assert.equal(signtalk.evidence, 'verified');
+  assert.ok(signtalk.links.some(({ url }) => url === 'https://huggingface.co/spaces/LawrenceBai/SignAR'));
 });
 
 test('Multi_SignView stays a research asset until the tri-modal run is executed', () => {
@@ -89,7 +89,7 @@ test('Multi_SignView stays a research asset until the tri-modal run is executed'
 
 const PRIVATE_CODE_SLUGS = ['bloomwareapp'];
 const PUBLIC_CASE_STUDIES = new Map([
-  ['gemini-rag-teaching-assistant', 'https://www.tasker.com.tw/workroom/xiaobai/portfolio/2116'],
+  ['course-tutor', 'https://www.tasker.com.tw/workroom/xiaobai/portfolio/2116'],
 ]);
 
 test('projects link their public source repository or case study where available', () => {
@@ -120,15 +120,15 @@ test('no project content references a repository outside the public allowlist', 
   const PUBLIC_REPOS = [
     'https://github.com/NextBai/NextBai',
     'https://github.com/NextBai/NextBai.github.io',
-    'https://github.com/NextBai/SignAR',
+    'https://github.com/NextBai/signtalk',
     'https://github.com/NextBai/Multi_SignView',
     'https://github.com/NextBai/realtime-translator-avatar-live',
     'https://github.com/NextBai/neonsynth',
-    'https://github.com/NextBai/chest-xray-radlora',
-    'https://github.com/NextBai/cxr-grounded-report',
-    'https://github.com/NextBai/pcb-defect-detection',
-    'https://github.com/NextBai/seatrash-marine-debris',
-    'https://github.com/NextBai/vinbigdata-cxr-detection',
+    'https://github.com/NextBai/chesttag',
+    'https://github.com/NextBai/chestnote',
+    'https://github.com/NextBai/boardeye',
+    'https://github.com/NextBai/seatrash',
+    'https://github.com/NextBai/chesteye',
   ];
   // 權重一律走 Hugging Face 免費公開儲存，不會進入 Git 倉庫
   // 2026-12-01：加入免費 Static Space 展示面（`/spaces/LawrenceBai/…`），同樣是本人擁有且公開的去處

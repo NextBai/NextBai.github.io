@@ -1,5 +1,5 @@
 ---
-slug: cxr-grounded-report
+slug: chestnote
 featured: false
 category: research
 status: research-prototype
@@ -11,7 +11,7 @@ evidenceNote:
   en: >-
     Research-claim tier. File-by-file check on 2026-11-30: the 500-image structural score 78.0% [74.2, 81.4], NORM 92.4%, ABN 63.6% and Gate-Only 76.2% were all recomputed from per-image jsonl, and the McNemar tie between three systems reproduced. The paper's two conflicting tables were reconciled to a single cited set. Documentation drifted from the shipped artefact, though: papers say threshold 0.0425, pos_weight 4.0, AdamW, while the calibration files say 0.0557, 6.0 and sklearn LogisticRegression — published docs now follow the artefact.
 year: 2026
-title: CXR Grounded Report (gate + CURE)
+title: ChestNote — Chest X-ray Report Generation
 highlight:
   value: '78.0%'
   label: { zh: '500 張結構分', en: '500-Image Structural Score' }
@@ -44,7 +44,7 @@ role:
 stack: [PyTorch, Rad-DINO (ViT-B/14), MedGemma-4B-it, CURE, scikit-learn, Flask, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
-    url: https://github.com/NextBai/cxr-grounded-report
+    url: https://github.com/NextBai/chestnote
   - label: { zh: 閘門權重, en: Gate weights }
     url: https://huggingface.co/LawrenceBai/cxrxvlm-gate
 ---

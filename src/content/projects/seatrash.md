@@ -1,5 +1,5 @@
 ---
-slug: seatrash-marine-debris
+slug: seatrash
 featured: false
 category: research
 status: research-prototype
@@ -90,7 +90,7 @@ role:
 stack: [Python, PyTorch, D-FINE-X, EdgeCrafter-X, RF-DETR-L (rfdetr 1.9.3), ensemble-boxes, pycocotools, pytest, GitHub Actions]
 links:
   - label: { zh: GitHub, en: GitHub }
-    url: https://github.com/NextBai/seatrash-marine-debris
+    url: https://github.com/NextBai/seatrash
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/seatrash-marine-debris
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
