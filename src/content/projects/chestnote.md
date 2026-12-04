@@ -46,7 +46,7 @@ links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chestnote
   - label: { zh: 閘門權重, en: Gate weights }
-    url: https://huggingface.co/LawrenceBai/cxrxvlm-gate
+    url: https://huggingface.co/LawrenceBai/chestnote-gate
 ---
 
 ## 補充說明 / Additional notes

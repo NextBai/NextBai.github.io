@@ -76,7 +76,7 @@ test('SignTalk links to its verified Hugging Face demo', () => {
   const signtalk = projects.find((data) => data.slug === 'signtalk');
   assert.equal(signtalk.status, 'deployed');
   assert.equal(signtalk.evidence, 'verified');
-  assert.ok(signtalk.links.some(({ url }) => url === 'https://huggingface.co/spaces/LawrenceBai/SignAR'));
+  assert.ok(signtalk.links.some(({ url }) => url === 'https://huggingface.co/spaces/LawrenceBai/signtalk'));
 });
 
 test('Multi_SignView stays a research asset until the tri-modal run is executed', () => {

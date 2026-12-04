@@ -46,7 +46,7 @@ links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chesttag
   - label: { zh: 模型權重, en: Model weights }
-    url: https://huggingface.co/LawrenceBai/radlora-chestxray14
+    url: https://huggingface.co/LawrenceBai/chesttag
 ---
 
 ## 補充說明 / Additional notes

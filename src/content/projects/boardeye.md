@@ -46,11 +46,11 @@ links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/boardeye
   - label: { zh: 模型權重, en: Model weights }
-    url: https://huggingface.co/LawrenceBai/rfdetr-l-pcb-defect
+    url: https://huggingface.co/LawrenceBai/boardeye
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
-    url: https://huggingface.co/spaces/LawrenceBai/pcb-defect-results
+    url: https://huggingface.co/spaces/LawrenceBai/boardeye-results
   - label: { zh: 瀏覽器端互動 Demo, en: Browser-side demo }
-    url: https://huggingface.co/spaces/LawrenceBai/pcb-defect-demo
+    url: https://huggingface.co/spaces/LawrenceBai/boardeye-demo
 ---
 
 ## 補充說明 / Additional notes

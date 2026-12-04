@@ -92,7 +92,7 @@ links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/seatrash
   - label: { zh: 模型權重, en: Model weights }
-    url: https://huggingface.co/LawrenceBai/seatrash-marine-debris
+    url: https://huggingface.co/LawrenceBai/seatrash
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
     url: https://huggingface.co/spaces/LawrenceBai/seatrash-results
 ---

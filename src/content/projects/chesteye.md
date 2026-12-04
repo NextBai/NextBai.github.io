@@ -97,9 +97,9 @@ links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chesteye
   - label: { zh: 模型權重, en: Model weights }
-    url: https://huggingface.co/LawrenceBai/vinbigdata-cxr-yolo26l
+    url: https://huggingface.co/LawrenceBai/chesteye
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
-    url: https://huggingface.co/spaces/LawrenceBai/vinbigdata-results
+    url: https://huggingface.co/spaces/LawrenceBai/chesteye-results
 ---
 
 ## 補充說明 / Additional notes

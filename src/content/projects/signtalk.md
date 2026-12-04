@@ -34,5 +34,5 @@ links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/signtalk
   - label: { zh: 公開 Demo, en: Public demo }
-    url: https://huggingface.co/spaces/LawrenceBai/SignAR
+    url: https://huggingface.co/spaces/LawrenceBai/signtalk
 ---
