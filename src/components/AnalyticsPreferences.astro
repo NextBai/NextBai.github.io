@@ -82,7 +82,9 @@ const copy = lang === 'zh' ? {
 
   function clearAnalyticsCookies() {
     for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
-      document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+      const expired = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+      document.cookie = expired;
+      document.cookie = expired + '; Domain=' + location.hostname;
     }
   }
 
