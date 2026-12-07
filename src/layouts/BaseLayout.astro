@@ -14,6 +14,10 @@ interface Props {
 }
 
 const { lang, title, description, path } = Astro.props;
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID?.trim();
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
+  throw new Error('PUBLIC_GA4_MEASUREMENT_ID must be a GA4 web measurement ID.');
+}
 const htmlLang = lang === 'zh' ? 'zh-Hant' : 'en';
 const canonical = new URL(path, Astro.site).href;
 const zhPath = path.replace(/^\/(zh|en)(?=\/|$)/, '/zh');
@@ -61,6 +65,6 @@ const personSchema = buildPersonJsonLd({
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} measurementId={measurementId} />
   </body>
 </html>

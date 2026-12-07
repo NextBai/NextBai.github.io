@@ -1,0 +1,140 @@
+---
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  measurementId: string;
+}
+
+const { lang, measurementId } = Astro.props;
+const copy = lang === 'zh' ? {
+  title: '隱私與網站分析',
+  description: '網站分析預設關閉。若你同意，本網站會使用 Google Analytics 和分析 Cookie，記錄瀏覽的頁面及點往 Medium、GitHub 等站外連結的互動，用來了解作品集的使用情形。',
+  choice: '你可以隨時回到這裡變更選擇。關閉會停止後續分析並移除此網站的分析 Cookie。',
+  google: 'Google 如何處理這些資料',
+  enable: '允許網站分析',
+  disable: '關閉網站分析',
+  enabled: '網站分析已開啟。',
+  disabled: '網站分析已關閉。',
+} : {
+  title: 'Privacy and site analytics',
+  description: 'With your permission, this site uses Google Analytics and analytics cookies to measure page visits and clicks to destinations such as Medium and GitHub. This helps me understand how people use the portfolio.',
+  choice: 'Return here any time to change your choice. Turning analytics off stops future collection and removes this site’s analytics cookies.',
+  google: 'How Google handles this data',
+  enable: 'Allow analytics',
+  disable: 'Turn off analytics',
+  enabled: 'Site analytics are on.',
+  disabled: 'Site analytics are off.',
+};
+---
+
+<details class="analytics-preferences" id="analytics-preferences">
+  <summary>{copy.title}</summary>
+  <p>{copy.description}</p>
+  <p>{copy.choice}</p>
+  <p><a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">{copy.google}</a></p>
+  <div class="analytics-actions">
+    <button class="button button-secondary" id="analytics-allow" type="button" aria-pressed="false">{copy.enable}</button>
+    <button class="button button-secondary" id="analytics-deny" type="button" aria-pressed="true">{copy.disable}</button>
+  </div>
+  <p id="analytics-status" role="status" data-enabled={copy.enabled} data-disabled={copy.disabled}>{copy.disabled}</p>
+</details>
+
+<script is:inline define:vars={{ measurementId }}>
+  const analyticsKey = 'nextbai-analytics-consent';
+  const optOutFlag = 'ga-disable-' + measurementId;
+  const allowAnalytics = document.getElementById('analytics-allow');
+  const denyAnalytics = document.getElementById('analytics-deny');
+  const analyticsStatus = document.getElementById('analytics-status');
+  let analyticsStarted = false;
+
+  function initialConsent() {
+    try {
+      return localStorage.getItem(analyticsKey) === 'granted';
+    } catch {
+      return false;
+    }
+  }
+
+  function startAnalytics() {
+    if (analyticsStarted) return;
+    analyticsStarted = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted',
+    });
+    gtag('js', new Date());
+    gtag('config', measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: 'none',
+      cookie_path: '/',
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.append(tag);
+  }
+
+  function clearAnalyticsCookies() {
+    for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
+      document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+    }
+  }
+
+  function applyConsent(granted) {
+    window[optOutFlag] = !granted;
+    allowAnalytics.setAttribute('aria-pressed', String(granted));
+    denyAnalytics.setAttribute('aria-pressed', String(!granted));
+    analyticsStatus.textContent = analyticsStatus.dataset[granted ? 'enabled' : 'disabled'];
+    if (granted) startAnalytics();
+    else clearAnalyticsCookies();
+  }
+
+  function saveConsent(granted) {
+    try {
+      localStorage.setItem(analyticsKey, granted ? 'granted' : 'denied');
+    } catch {
+      // The choice still applies to the current page if storage is unavailable.
+    }
+    applyConsent(granted);
+  }
+
+  allowAnalytics.addEventListener('click', () => saveConsent(true));
+  denyAnalytics.addEventListener('click', () => saveConsent(false));
+  window.addEventListener('storage', event => {
+    if (event.key === analyticsKey || event.key === null) applyConsent(initialConsent());
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) applyConsent(initialConsent());
+  });
+  applyConsent(initialConsent());
+</script>
+
+<style>
+  .analytics-preferences {
+    flex: 0 0 100%;
+    margin-block-start: 1rem;
+    font-size: 0.875rem;
+  }
+
+  summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  p {
+    max-width: 72ch;
+    margin-block: 0.625rem;
+  }
+
+  .analytics-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

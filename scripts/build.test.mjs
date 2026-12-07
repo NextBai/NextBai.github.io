@@ -52,6 +52,14 @@ test('root redirects to Traditional Chinese', () => {
   assert.match(html, /url=\/zh\//);
 });
 
+test('built pages never load the analytics tag before visitor consent', () => {
+  const analyticsScript = /<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i;
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    assert.equal(analyticsScript.test(html), false, file);
+  }
+});
+
 test('both language homepages have one H1 and correct lang', () => {
   for (const [lang, htmlLang] of [['zh', 'zh-Hant'], ['en', 'en']]) {
     const html = readFileSync(join(dist, lang, 'index.html'), 'utf8');

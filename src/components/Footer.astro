@@ -2,8 +2,9 @@
 import { ui } from '../i18n/ui';
 import { useTranslatedPath, type Lang } from '../i18n/utils';
 import Icon from './Icon.astro';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import AnalyticsPreferences from './AnalyticsPreferences.astro';
+interface Props { lang: Lang; measurementId?: string }
+const { lang, measurementId } = Astro.props;
 const labels = ui[lang];
 ---
 <footer class="site-footer">
@@ -25,5 +26,6 @@ const labels = ui[lang];
         <Icon name="arrow-up-right" size={13} />
       </a>
     </nav>
+    {measurementId && <AnalyticsPreferences lang={lang} measurementId={measurementId} />}
   </div>
 </footer>

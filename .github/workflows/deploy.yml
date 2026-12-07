@@ -18,6 +18,8 @@ jobs:
         uses: actions/checkout@v7
       - name: Install, verify, build, and upload site
         uses: withastro/action@v6
+        env:
+          PUBLIC_GA4_MEASUREMENT_ID: ${{ vars.PUBLIC_GA4_MEASUREMENT_ID }}
         with:
           node-version: 24
           build-cmd: npm run check && npm run build && npm test
