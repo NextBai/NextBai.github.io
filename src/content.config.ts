@@ -7,15 +7,17 @@ const localizedText = z.object({
   en: z.string().trim().min(1),
 });
 
+const httpsUrl = z.string().refine((value) => {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}, 'Must be a valid absolute HTTPS URL');
+
 const link = z.object({
   label: localizedText,
-  url: z.string().refine((value) => {
-    try {
-      return new URL(value).protocol === 'https:';
-    } catch {
-      return false;
-    }
-  }, 'Must be a valid absolute HTTPS URL'),
+  url: httpsUrl,
 });
 
 const author = z.object({
@@ -104,11 +106,18 @@ export const collections = {
     schema: z.object({
       slug: z.string(),
       date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      category: z.enum(['vision', 'models', 'systems']),
       title: localizedText,
       summary: localizedText,
+      metric: z.object({
+        value: z.string().trim().min(1),
+        label: localizedText,
+      }).optional(),
+      cover: z.string().startsWith('/images/writing/'),
+      coverAlt: localizedText,
       urls: z.object({
-        zh: z.string().url(),
-        en: z.string().url(),
+        zh: httpsUrl,
+        en: httpsUrl,
       }),
       tags: z.array(z.string()).min(1),
     }),

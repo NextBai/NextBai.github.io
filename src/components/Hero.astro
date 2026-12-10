@@ -6,9 +6,24 @@ import { ui } from '../i18n/ui';
 import { useTranslatedPath, type Lang } from '../i18n/utils';
 import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
-interface Props { lang: Lang; site: CollectionEntry<'site'> }
-const { lang, site } = Astro.props;
+interface Props {
+  lang: Lang;
+  site: CollectionEntry<'site'>;
+  systemsCount?: number;
+  papersCount?: number;
+  essaysCount?: number;
+  demosCount?: number;
+}
+const {
+  lang,
+  site,
+  systemsCount = 6,
+  papersCount = 7,
+  essaysCount = 5,
+  demosCount = 5,
+} = Astro.props;
 const data = site.data;
+const labels = ui[lang];
 ---
 <section class="hero">
   <div class="container hero-grid">
@@ -25,11 +40,33 @@ const data = site.data;
       <p class="hero-bio">{data.bio[lang]}</p>
       <div class="hero-actions">
         <a class="button button-primary" href={useTranslatedPath('/projects/', lang)}>
-          <span>{ui[lang].nav.projects}</span>
+          <span>{labels.nav.projects}</span>
           <Icon name="arrow-right" size={16} />
         </a>
+        <a class="button button-secondary" href={useTranslatedPath('/writing/', lang)}>
+          <Icon name="book-open" size={15} />
+          <span>{labels.nav.writing}</span>
+        </a>
         <a class="button button-secondary" href={useTranslatedPath('/publications/', lang)}>
-          <span>{ui[lang].nav.publications}</span>
+          <span>{labels.nav.publications}</span>
+        </a>
+      </div>
+      <div class="hero-index-strip" aria-label={lang === 'zh' ? '公開成果總覽' : 'Portfolio inventory'}>
+        <a href={useTranslatedPath('/projects/', lang)} class="hero-stat">
+          <span class="hero-stat-value">{systemsCount}</span>
+          <span class="hero-stat-label">{labels.hero.stats.systems}</span>
+        </a>
+        <a href={useTranslatedPath('/publications/', lang)} class="hero-stat">
+          <span class="hero-stat-value">{papersCount}</span>
+          <span class="hero-stat-label">{labels.hero.stats.papers}</span>
+        </a>
+        <a href={useTranslatedPath('/writing/', lang)} class="hero-stat">
+          <span class="hero-stat-value">{essaysCount}</span>
+          <span class="hero-stat-label">{labels.hero.stats.essays}</span>
+        </a>
+        <a href="https://huggingface.co/LawrenceBai" target="_blank" rel="noreferrer" class="hero-stat">
+          <span class="hero-stat-value">{demosCount}</span>
+          <span class="hero-stat-label">{labels.hero.stats.demos}</span>
         </a>
       </div>
       <SocialLinks lang={lang} links={data.links} />

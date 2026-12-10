@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import WritingArchive from '../../../components/WritingArchive.astro';
+import { supportedLangs, type Lang } from '../../../i18n/utils';
+import { ui } from '../../../i18n/ui';
+import { getWriting } from '../../../lib/content';
+
+export const getStaticPaths = (() => supportedLangs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const writing = await getWriting();
+const labels = ui[lang];
+---
+<BaseLayout lang={lang} title={`${labels.writing.title} | Lawrence Bai`} description={labels.writing.subtitle} path={`/${lang}/writing/`}>
+  <section class="section container page-intro">
+    <div class="section-header-bar">
+      <SectionHeading
+        id="writing-title"
+        level={1}
+        eyebrow={labels.common.writing}
+        title={labels.writing.title}
+        description={labels.writing.subtitle}
+      />
+      <div class="writing-page-meta">
+        <a class="button button-secondary" href="https://medium.com/@lawrens.pai" target="_blank" rel="noreferrer">
+          <Icon name="medium" size={15} />
+          <span>{labels.writing.mediumProfile}</span>
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+    </div>
+    <WritingArchive lang={lang} entries={writing} />
+  </section>
+</BaseLayout>

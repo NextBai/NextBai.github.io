@@ -1,32 +1,92 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { ui } from '../i18n/ui';
 import type { Lang } from '../i18n/utils';
 import Icon from './Icon.astro';
 import TagList from './TagList.astro';
-interface Props { lang: Lang; entry: CollectionEntry<'writing'>; featured?: boolean }
-const { lang, entry, featured = false } = Astro.props;
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'writing'>;
+  variant?: 'lead' | 'card';
+  headingLevel?: 2 | 3;
+  isLatest?: boolean;
+}
+
+const { lang, entry, variant = 'card', headingLevel = 3, isLatest = false } = Astro.props;
 const data = entry.data;
+const labels = ui[lang];
+const otherUrl = lang === 'zh' ? data.urls.en : data.urls.zh;
+const searchIndex = [
+  data.title.zh,
+  data.title.en,
+  data.summary.zh,
+  data.summary.en,
+  ...data.tags,
+  data.date,
+  labels.writing.categories[data.category],
+]
+  .join(' ')
+  .toLowerCase();
 ---
-<article class:list={['project-card', 'writing-card', featured && 'writing-card--featured']}>
-  <div class="writing-card-body">
-    <div class="project-card-top">
-      <span class="eyebrow eyebrow--icon">
-        <Icon name="book-open" size={13} />
-        <span>{lang === 'zh' ? '文章' : 'Writing'}</span>
-      </span>
-      <span class="writing-date">{data.date}</span>
+<article
+  class:list={['project-card', 'writing-card', variant === 'lead' ? 'writing-card--lead' : 'writing-card--grid']}
+  data-writing-item
+  data-category={data.category}
+  data-year={data.date.slice(0, 4)}
+  data-search={searchIndex}
+>
+  <a
+    class:list={['writing-cover', variant === 'lead' && 'writing-cover--lead']}
+    href={data.urls[lang]}
+    target="_blank"
+    rel="noreferrer"
+  >
+    <img
+      src={data.cover}
+      alt={data.coverAlt[lang]}
+      width="1200"
+      height="675"
+      loading="eager"
+      decoding="async"
+    />
+  </a>
+  <div class="writing-card-content">
+    <div class="writing-card-body">
+      <div class="project-card-top">
+        <span class="eyebrow eyebrow--icon">
+          <Icon name="book-open" size={13} />
+          <span>{labels.writing.categories[data.category]}</span>
+          {isLatest && <span class="writing-badge-latest">{labels.writing.latestLabel}</span>}
+        </span>
+        <time class="writing-date" datetime={data.date}>{data.date}</time>
+      </div>
+      {headingLevel === 2 ? (
+        <h2><a href={data.urls[lang]} target="_blank" rel="noreferrer">{data.title[lang]}</a></h2>
+      ) : (
+        <h3><a href={data.urls[lang]} target="_blank" rel="noreferrer">{data.title[lang]}</a></h3>
+      )}
+      {data.metric && (
+        <div class="project-metric writing-metric">
+          <span class="project-metric-value">{data.metric.value}</span>
+          <div class="project-metric-meta">
+            <span class="project-metric-label">{data.metric.label[lang]}</span>
+          </div>
+        </div>
+      )}
+      <p class="project-tagline">{data.summary[lang]}</p>
+      <TagList tags={data.tags} label={labels.common.topics} max={variant === 'lead' ? 4 : 3} />
     </div>
-    <h3>
-      <a href={data.urls[lang]} target="_blank" rel="noreferrer">{data.title[lang]}</a>
-    </h3>
-    <p class="project-tagline">{data.summary[lang]}</p>
-    <TagList tags={data.tags} label={lang === 'zh' ? '主題' : 'Topics'} />
-  </div>
-  <div class="writing-card-actions">
-    <a class={featured ? 'button button-secondary' : 'card-link-primary'} href={data.urls[lang]} target="_blank" rel="noreferrer">
-      <Icon name="medium" size={15} />
-      <span>{lang === 'zh' ? '在 Medium 閱讀' : 'Read on Medium'}</span>
-      <Icon name="arrow-up-right" size={14} />
-    </a>
+    <div class="card-links writing-card-actions">
+      <a class="card-link-primary" href={data.urls[lang]} target="_blank" rel="noreferrer">
+        <Icon name="medium" size={15} />
+        <span>{labels.writing.readPrimary}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+      <a href={otherUrl} target="_blank" rel="noreferrer">
+        <span lang={lang === 'zh' ? 'en' : 'zh-Hant'}>{labels.writing.otherLang}</span>
+        <Icon name="arrow-up-right" size={13} />
+      </a>
+    </div>
   </div>
 </article>

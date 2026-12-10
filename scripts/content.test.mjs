@@ -50,7 +50,7 @@ test('all content avoids private email, placeholders, and unsafe URLs', () => {
 });
 
 test('slugs are unique within each collection', () => {
-  for (const collection of ['site', 'publications', 'projects', 'timeline']) {
+  for (const collection of ['site', 'publications', 'projects', 'timeline', 'writing']) {
     const slugs = entries(collection).map(({ data }) => data.slug);
     assert.equal(new Set(slugs).size, slugs.length, `${collection} slugs must be unique`);
   }
@@ -61,8 +61,23 @@ test('site content matches the approved inventory counts', () => {
   // 6 個組合專案 + 2026-12-01 發布的 5 個研究公開倉專案
   assert.equal(entries('projects').length, 11);
   assert.equal(entries('timeline').length, 5);
+  assert.equal(entries('writing').length, 5);
   assert.equal(entries('publications').filter(({ data }) => data.featured).length, 5);
   assert.equal(entries('projects').filter(({ data }) => data.featured).length, 3);
+});
+
+test('every writing essay has complete bilingual fields, cover, and HTTPS URLs', () => {
+  const categories = new Set(['vision', 'models', 'systems']);
+  for (const { data } of entries('writing')) {
+    assertLocalized(data.title, `writing.${data.slug}.title`);
+    assertLocalized(data.summary, `writing.${data.slug}.summary`);
+    assertLocalized(data.coverAlt, `writing.${data.slug}.coverAlt`);
+    assert.ok(categories.has(data.category), `writing.${data.slug}.category invalid: ${data.category}`);
+    assert.match(data.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(data.cover, /^\/images\/writing\/[\w-]+\.webp$/);
+    assert.match(data.urls?.zh ?? '', /^https:\/\//);
+    assert.match(data.urls?.en ?? '', /^https:\/\//);
+  }
 });
 
 test('every publication and project has complete bilingual copy', () => {

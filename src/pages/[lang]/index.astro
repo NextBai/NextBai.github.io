@@ -12,7 +12,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import { supportedLangs, useTranslatedPath, type Lang } from '../../i18n/utils';
 import { ui } from '../../i18n/ui';
-import { getFeaturedPublications, getHomeProjects, getSite, getTimeline, getWriting } from '../../lib/content';
+import { getFeaturedPublications, getHomeProjects, getPublications, getSite, getTimeline, getWriting } from '../../lib/content';
 
 export const getStaticPaths = (() => {
   return supportedLangs.map((lang) => ({ params: { lang } }));
@@ -21,14 +21,24 @@ export const getStaticPaths = (() => {
 const lang = Astro.params.lang as Lang;
 const labels = ui[lang];
 const site = await getSite();
+const allPublications = await getPublications();
 const publications = await getFeaturedPublications();
 const projects = await getHomeProjects();
-const writing = await getWriting();
+const allWriting = await getWriting();
+const leadWriting = allWriting[0];
+const recentWriting = allWriting.slice(1, 4);
 const timeline = await getTimeline();
 const path = `/${lang}/`;
 ---
 <BaseLayout lang={lang} title={`${site.data.name[lang]} | ${site.data.role[lang]}`} description={site.data.tagline[lang]} path={path}>
-  <Hero lang={lang} site={site} />
+  <Hero
+    lang={lang}
+    site={site}
+    systemsCount={6}
+    papersCount={allPublications.length}
+    essaysCount={allWriting.length}
+    demosCount={5}
+  />
 
   <section class="section container" aria-labelledby="projects-title">
     <SectionHeading id="projects-title" eyebrow={labels.common.work} title={labels.home.selectedProjects} />
@@ -41,13 +51,35 @@ const path = `/${lang}/`;
     </p>
   </section>
 
-  {writing.length > 0 && (
+  {allWriting.length > 0 && (
     <section class="section section-alt" aria-labelledby="writing-title">
       <div class="container">
-        <SectionHeading id="writing-title" eyebrow={labels.common.writing} title={labels.home.writing} />
-        <div class:list={['writing-grid', writing.length === 1 && 'writing-grid--single']}>
-          {writing.map((entry) => <WritingCard lang={lang} entry={entry} featured={writing.length === 1} />)}
+        <div class="section-header-bar">
+          <SectionHeading
+            id="writing-title"
+            eyebrow={labels.common.writing}
+            title={labels.home.writing}
+            description={labels.home.writingSubtitle}
+          />
+          <p class="section-count-pill">
+            <span>{allWriting.length}</span>
+            <span>{labels.writing.countLabel}</span>
+          </p>
         </div>
+        <div class="writing-home-layout">
+          {leadWriting && <WritingCard lang={lang} entry={leadWriting} variant="lead" isLatest />}
+          {recentWriting.length > 0 && (
+            <div class="writing-recent-grid">
+              {recentWriting.map((entry) => <WritingCard lang={lang} entry={entry} variant="card" />)}
+            </div>
+          )}
+        </div>
+        <p class="section-more">
+          <a class="more-link" href={useTranslatedPath('/writing/', lang)}>
+            <span>{lang === 'zh' ? `${labels.writing.viewAll}（${allWriting.length}）` : `${labels.writing.viewAll} (${allWriting.length})`}</span>
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </p>
       </div>
     </section>
   )}

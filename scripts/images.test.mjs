@@ -21,3 +21,21 @@ test('Open Graph image exists at 1200 by 630', async () => {
   assert.equal(metadata.width, 1200);
   assert.equal(metadata.height, 630);
 });
+
+test('all 5 editorial writing covers exist at 1200 by 675 WebP', async () => {
+  const slugs = [
+    'erasure-index-model-unlearning',
+    'cohere-transcribe-2-vs-whisperx',
+    'cloudflare-post-quantum-migration',
+    'qwen4-generation-comparison',
+    'seatrash-marine-debris',
+  ];
+  for (const slug of slugs) {
+    const path = fileURLToPath(new URL(`../public/images/writing/${slug}.webp`, import.meta.url));
+    assert.ok(existsSync(path), `missing writing cover for ${slug}`);
+    const metadata = await sharp(path).metadata();
+    assert.equal(metadata.format, 'webp');
+    assert.equal(metadata.width, 1200);
+    assert.equal(metadata.height, 675);
+  }
+});

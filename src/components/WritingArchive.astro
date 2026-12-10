@@ -1,0 +1,182 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../i18n/utils';
+import Icon from './Icon.astro';
+import WritingCard from './WritingCard.astro';
+
+interface Props {
+  lang: Lang;
+  entries: CollectionEntry<'writing'>[];
+}
+
+const { lang, entries } = Astro.props;
+const labels = ui[lang].writing;
+
+const categoryOrder = ['all', 'models', 'vision', 'systems'] as const;
+const counts = {
+  all: entries.length,
+  models: entries.filter((entry) => entry.data.category === 'models').length,
+  vision: entries.filter((entry) => entry.data.category === 'vision').length,
+  systems: entries.filter((entry) => entry.data.category === 'systems').length,
+};
+const activeCategories = categoryOrder.filter((key) => key === 'all' || counts[key] > 0);
+
+const leadEntry = entries[0];
+const remainingEntries = entries.slice(1);
+
+const yearsMap = new Map<string, CollectionEntry<'writing'>[]>();
+for (const entry of remainingEntries) {
+  const year = entry.data.date.slice(0, 4);
+  const bucket = yearsMap.get(year) ?? [];
+  bucket.push(entry);
+  yearsMap.set(year, bucket);
+}
+const yearGroups = [...yearsMap.entries()].sort(([a], [b]) => b.localeCompare(a));
+---
+<div class="writing-archive" data-writing-archive data-total={entries.length}>
+  <div class="writing-toolbar">
+    <div class="project-filters writing-filters" role="group" aria-label={labels.filter}>
+      {activeCategories.map((category) => (
+        <button
+          type="button"
+          data-writing-filter={category}
+          aria-pressed={category === 'all' ? 'true' : 'false'}
+        >
+          <span>{labels.categories[category]}</span>
+          <span class="filter-count">{counts[category]}</span>
+        </button>
+      ))}
+    </div>
+    <div class="writing-controls-right">
+      <div class="writing-search">
+        <label class="sr-only" for="writing-search-input">{labels.searchLabel}</label>
+        <Icon name="search" size={15} class="writing-search-icon" />
+        <input
+          id="writing-search-input"
+          type="search"
+          data-writing-search
+          placeholder={labels.searchPlaceholder}
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="writing-search-clear"
+          data-writing-clear
+          hidden
+          aria-label={labels.clearSearch}
+        >
+          <Icon name="x" size={14} />
+        </button>
+      </div>
+      <p class="writing-status" aria-live="polite">
+        {labels.showingPrefix} <strong data-visible-count>{entries.length}</strong> {labels.ofLabel} {entries.length}
+      </p>
+    </div>
+  </div>
+
+  {leadEntry && (
+    <div class="writing-spotlight" data-writing-spotlight>
+      <p class="writing-section-tag">
+        <span class="brand-seal brand-seal--sm" aria-hidden="true"></span>
+        <span>{labels.featuredLabel}</span>
+      </p>
+      <WritingCard lang={lang} entry={leadEntry} variant="lead" headingLevel={2} isLatest />
+    </div>
+  )}
+
+  {yearGroups.map(([year, groupEntries]) => (
+    <section class="writing-year-group" data-year-group={year}>
+      <div class="writing-year-header">
+        <h2>{year}</h2>
+        <span class="writing-year-count" data-year-count>{groupEntries.length}</span>
+      </div>
+      <div class="writing-grid">
+        {groupEntries.map((entry) => (
+          <WritingCard lang={lang} entry={entry} variant="card" headingLevel={3} />
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <div class="writing-empty" data-writing-empty hidden>
+    <p>{labels.emptyState}</p>
+    <button type="button" class="button button-secondary" data-writing-reset>
+      {labels.resetFilters}
+    </button>
+  </div>
+</div>
+
+<script>
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-writing-archive]')];
+  for (const root of roots) {
+    const filterButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-writing-filter]')];
+    const searchInput = root.querySelector<HTMLInputElement>('[data-writing-search]');
+    const clearButton = root.querySelector<HTMLButtonElement>('[data-writing-clear]');
+    const resetButton = root.querySelector<HTMLButtonElement>('[data-writing-reset]');
+    const spotlight = root.querySelector<HTMLElement>('[data-writing-spotlight]');
+    const yearGroups = [...root.querySelectorAll<HTMLElement>('[data-year-group]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-writing-item]')];
+    const countNode = root.querySelector<HTMLElement>('[data-visible-count]');
+    const emptyNode = root.querySelector<HTMLElement>('[data-writing-empty]');
+
+    let activeFilter = 'all';
+
+    const applyFilters = () => {
+      const query = (searchInput?.value ?? '').trim().toLowerCase();
+      if (clearButton) clearButton.hidden = query.length === 0;
+
+      let visibleTotal = 0;
+      for (const item of items) {
+        const matchesCategory = activeFilter === 'all' || item.dataset.category === activeFilter;
+        const haystack = item.dataset.search ?? '';
+        const matchesQuery = query.length === 0 || haystack.includes(query);
+        const show = matchesCategory && matchesQuery;
+        item.hidden = !show;
+        if (show) visibleTotal += 1;
+      }
+
+      if (spotlight) {
+        const leadItem = spotlight.querySelector<HTMLElement>('[data-writing-item]');
+        spotlight.hidden = Boolean(leadItem?.hidden);
+      }
+
+      for (const group of yearGroups) {
+        const visibleInYear = [...group.querySelectorAll<HTMLElement>('[data-writing-item]')].filter(
+          (item) => !item.hidden,
+        ).length;
+        group.hidden = visibleInYear === 0;
+        const yearCount = group.querySelector<HTMLElement>('[data-year-count]');
+        if (yearCount) yearCount.textContent = String(visibleInYear);
+      }
+
+      if (countNode) countNode.textContent = String(visibleTotal);
+      if (emptyNode) emptyNode.hidden = visibleTotal > 0;
+    };
+
+    for (const button of filterButtons) {
+      button.addEventListener('click', () => {
+        activeFilter = button.dataset.writingFilter ?? 'all';
+        for (const item of filterButtons) {
+          item.setAttribute('aria-pressed', String(item === button));
+        }
+        applyFilters();
+      });
+    }
+
+    searchInput?.addEventListener('input', applyFilters);
+    clearButton?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      applyFilters();
+      searchInput?.focus();
+    });
+    resetButton?.addEventListener('click', () => {
+      activeFilter = 'all';
+      if (searchInput) searchInput.value = '';
+      for (const item of filterButtons) {
+        item.setAttribute('aria-pressed', String(item.dataset.writingFilter === 'all'));
+      }
+      applyFilters();
+    });
+  }
+</script>

@@ -89,7 +89,7 @@ test('every localized page has exact html lang metadata', () => {
 });
 
 test('every localized page marks skip-link language parts', () => {
-  assert.equal(localizedPages.length, 44);
+  assert.equal(localizedPages.length, 46);
   for (const { file, route } of localizedPages) {
     const html = readFileSync(file, 'utf8');
     const skipLink = html.match(/<a\b(?=[^>]*\bclass="skip-link")[^>]*>([\s\S]*?)<\/a>/i)?.[1];
@@ -102,7 +102,7 @@ test('every localized page marks skip-link language parts', () => {
 });
 
 test('every localized page marks language-switcher endonyms', () => {
-  assert.equal(localizedPages.length, 44);
+  assert.equal(localizedPages.length, 46);
   for (const { file } of localizedPages) {
     const html = readFileSync(file, 'utf8');
     const switcher = html.match(/<nav\b(?=[^>]*\bclass="language-switcher")[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
@@ -190,11 +190,22 @@ test('sitemap URL set exactly matches the unique localized routes', () => {
   const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const sitemapUrls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   const outputUrls = localizedPages.map(({ route }) => `${siteOrigin}${route}`);
-  assert.equal(sitemapUrls.length, 44);
+  assert.equal(sitemapUrls.length, 46);
   assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'sitemap URLs must be unique');
-  assert.equal(outputUrls.length, 44);
+  assert.equal(outputUrls.length, 46);
   assert.equal(new Set(outputUrls).size, outputUrls.length, 'localized output routes must be unique');
   assert.deepEqual([...new Set(sitemapUrls)].sort(), [...new Set(outputUrls)].sort());
+});
+
+test('bilingual writing archive pages expose all 5 essays and filter controls', () => {
+  for (const lang of ['zh', 'en']) {
+    const html = readFileSync(join(dist, lang, 'writing', 'index.html'), 'utf8');
+    const items = html.match(/<article\b[^>]*\bdata-writing-item\b/g) || [];
+    assert.equal(items.length, 5, `${lang}/writing/: expected 5 essay cards`);
+    assert.match(html, /data-writing-filter="models"/, `${lang}/writing/: missing category filter`);
+    assert.match(html, /data-writing-search/, `${lang}/writing/: missing search input`);
+    assert.match(html, /your-model-didnt-forget-it-learned-not-to-say-it|b1c814d0f1e3/, `${lang}/writing/: missing Erasure Index link`);
+  }
 });
 
 test('built HTML contains no private email or dossier reference', () => {

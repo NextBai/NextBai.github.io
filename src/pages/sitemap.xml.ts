@@ -6,6 +6,7 @@ export async function GET() {
   const projects = await getCollection('projects');
   const routes = supportedLangs.flatMap((lang) => [
     `/${lang}/`,
+    `/${lang}/writing/`,
     `/${lang}/publications/`,
     ...publications.map((entry) => `/${lang}/publications/${entry.data.slug}/`),
     `/${lang}/projects/`,
