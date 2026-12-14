@@ -61,7 +61,7 @@ test('site content matches the approved inventory counts', () => {
   // 6 個組合專案 + 2026-12-01 發布的 5 個研究公開倉專案
   assert.equal(entries('projects').length, 11);
   assert.equal(entries('timeline').length, 5);
-  assert.equal(entries('writing').length, 5);
+  assert.equal(entries('writing').length, 6);
   assert.equal(entries('publications').filter(({ data }) => data.featured).length, 5);
   assert.equal(entries('projects').filter(({ data }) => data.featured).length, 3);
 });
