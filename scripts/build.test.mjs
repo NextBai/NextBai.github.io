@@ -197,11 +197,11 @@ test('sitemap URL set exactly matches the unique localized routes', () => {
   assert.deepEqual([...new Set(sitemapUrls)].sort(), [...new Set(outputUrls)].sort());
 });
 
-test('bilingual writing archive pages expose all 6 essays and filter controls', () => {
+test('bilingual writing archive pages expose all 7 essays and filter controls', () => {
   for (const lang of ['zh', 'en']) {
     const html = readFileSync(join(dist, lang, 'writing', 'index.html'), 'utf8');
     const items = html.match(/<article\b[^>]*\bdata-writing-item\b/g) || [];
-    assert.equal(items.length, 6, `${lang}/writing/: expected 6 essay cards`);
+    assert.equal(items.length, 7, `${lang}/writing/: expected 7 essay cards`);
     assert.match(html, /data-writing-filter="models"/, `${lang}/writing/: missing category filter`);
     assert.match(html, /data-writing-search/, `${lang}/writing/: missing search input`);
     assert.match(html, /your-model-didnt-forget-it-learned-not-to-say-it|b1c814d0f1e3/, `${lang}/writing/: missing Erasure Index link`);
