@@ -91,6 +91,8 @@ stack: [Python, PyTorch, D-FINE-X, EdgeCrafter-X, RF-DETR-L (rfdetr 1.9.3), ense
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/seatrash
+  - label: { zh: 偵測程式碼 DOI, en: Detection code DOI }
+    url: https://doi.org/10.5281/zenodo.25675392
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/seatrash
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }

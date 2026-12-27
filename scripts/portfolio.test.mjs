@@ -88,6 +88,13 @@ test('Multi_SignView stays a research asset until the tri-modal run is executed'
 });
 
 const PRIVATE_CODE_SLUGS = ['bloomwareapp'];
+const seaTrashArchive = 'https://doi.org/10.5281/zenodo.25675392';
+
+test('SeaTrash links its archived detection code', () => {
+  const project = projects.find(({ slug }) => slug === 'seatrash');
+  assert.ok(project.links.some(({ url }) => url === seaTrashArchive));
+});
+
 const avatarArchive = 'https://doi.org/10.5281/zenodo.25675243';
 
 test('Avatar Live links its source archive and identifies offline test limits', () => {
@@ -151,6 +158,7 @@ test('no project content references a repository outside the public allowlist', 
       assert.ok(
         PUBLIC_REPOS.some((repo) => link.url.startsWith(repo)) ||
           PUBLIC_MODEL_HOSTS.some((host) => link.url.startsWith(host)) ||
+          (data.slug === 'seatrash' && link.url === seaTrashArchive) ||
           (data.slug === 'realtime-translator-avatar-live' && link.url === avatarArchive) ||
           PUBLIC_CASE_STUDIES.get(data.slug) === link.url,
         `${data.slug} links a repository that is not on the public allowlist: ${link.url}`
