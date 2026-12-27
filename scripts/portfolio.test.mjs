@@ -167,6 +167,8 @@ test('no project content references a repository outside the public allowlist', 
       assert.ok(
         PUBLIC_REPOS.some((repo) => link.url.startsWith(repo)) ||
           PUBLIC_MODEL_HOSTS.some((host) => link.url.startsWith(host)) ||
+          (data.slug === 'chesttag' && link.url === 'https://doi.org/10.64898/2026.08.08.26360020') ||
+          (data.slug === 'chestnote' && link.url === 'https://doi.org/10.64898/2026.08.11.26360223') ||
           (data.slug === 'boardeye' && boardEyeCitations.includes(link.url)) ||
           (data.slug === 'seatrash' && link.url === seaTrashArchive) ||
           (data.slug === 'realtime-translator-avatar-live' && link.url === avatarArchive) ||
@@ -233,4 +235,17 @@ test('project templates render the evidence label', () => {
   assert.match(card, /data\.evidence/, 'ProjectCard must show the evidence label');
   assert.match(detail, /data\.evidence/, 'project detail page must show the evidence label');
   assert.match(detail, /evidenceNote/, 'project detail page must show what was verified');
+});
+
+test('Chest projects link versioned software separately from preprints', () => {
+  for (const [slug, doi] of [
+    ['chesteye', null],
+    ['chesttag', '10.64898/2026.08.08.26360020'],
+    ['chestnote', '10.64898/2026.08.11.26360223'],
+  ]) {
+    const { links } = projects.find(project => project.slug === slug);
+    const urls = links.map(link => link.url);
+    assert.ok(urls.includes('https://github.com/NextBai/' + slug + '/releases/tag/v1.0.0'), slug);
+    if (doi) assert.ok(urls.includes('https://doi.org/' + doi), slug);
+  }
 });

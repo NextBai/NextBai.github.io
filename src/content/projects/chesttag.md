@@ -45,6 +45,10 @@ stack: [PyTorch, transformers, PEFT/LoRA, Rad-DINO (ViT-B/14), Flask, pytest, Gi
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chesttag
+  - label: { zh: 程式碼 v1.0.0, en: Code v1.0.0 }
+    url: https://github.com/NextBai/chesttag/releases/tag/v1.0.0
+  - label: { zh: 預印本 DOI, en: Preprint DOI }
+    url: https://doi.org/10.64898/2026.08.08.26360020
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/chesttag
 ---

@@ -45,6 +45,10 @@ stack: [PyTorch, Rad-DINO (ViT-B/14), MedGemma-4B-it, CURE, scikit-learn, Flask,
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chestnote
+  - label: { zh: 程式碼 v1.0.0, en: Code v1.0.0 }
+    url: https://github.com/NextBai/chestnote/releases/tag/v1.0.0
+  - label: { zh: 預印本 DOI, en: Preprint DOI }
+    url: https://doi.org/10.64898/2026.08.11.26360223
   - label: { zh: 閘門權重, en: Gate weights }
     url: https://huggingface.co/LawrenceBai/chestnote-gate
 ---

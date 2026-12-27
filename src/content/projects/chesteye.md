@@ -96,6 +96,8 @@ stack: [PyTorch, Ultralytics YOLO26l (ultralytics 8.4.83), RAD-DINO, ensemble-bo
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/chesteye
+  - label: { zh: 程式碼 v1.0.0, en: Code v1.0.0 }
+    url: https://github.com/NextBai/chesteye/releases/tag/v1.0.0
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/chesteye
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
