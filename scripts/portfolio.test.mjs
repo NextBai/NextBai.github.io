@@ -88,6 +88,15 @@ test('Multi_SignView stays a research asset until the tri-modal run is executed'
 });
 
 const PRIVATE_CODE_SLUGS = ['bloomwareapp'];
+const boardEyeCitations = ['https://doi.org/10.5281/zenodo.25675514', 'https://doi.org/10.31224/7855'];
+
+test('BoardEye links the software and paper separately', () => {
+  const project = projects.find(({ slug }) => slug === 'boardeye');
+  for (const citation of boardEyeCitations) {
+    assert.ok(project.links.some(({ url }) => url === citation));
+  }
+});
+
 const seaTrashArchive = 'https://doi.org/10.5281/zenodo.25675392';
 
 test('SeaTrash links its archived detection code', () => {
@@ -158,6 +167,7 @@ test('no project content references a repository outside the public allowlist', 
       assert.ok(
         PUBLIC_REPOS.some((repo) => link.url.startsWith(repo)) ||
           PUBLIC_MODEL_HOSTS.some((host) => link.url.startsWith(host)) ||
+          (data.slug === 'boardeye' && boardEyeCitations.includes(link.url)) ||
           (data.slug === 'seatrash' && link.url === seaTrashArchive) ||
           (data.slug === 'realtime-translator-avatar-live' && link.url === avatarArchive) ||
           PUBLIC_CASE_STUDIES.get(data.slug) === link.url,

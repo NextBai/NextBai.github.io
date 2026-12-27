@@ -45,6 +45,10 @@ stack: [Python, RF-DETR-Large (rfdetr 1.8.3), PyTorch, COCO, pycocotools, Flask,
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/boardeye
+  - label: { zh: 程式碼 DOI, en: Code DOI }
+    url: https://doi.org/10.5281/zenodo.25675514
+  - label: { zh: 論文 DOI, en: Paper DOI }
+    url: https://doi.org/10.31224/7855
   - label: { zh: 模型權重, en: Model weights }
     url: https://huggingface.co/LawrenceBai/boardeye
   - label: { zh: 結果板（免費靜態 Space）, en: Results board (free static Space) }
