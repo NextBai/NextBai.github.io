@@ -6,10 +6,10 @@ status: research-prototype
 tier: T3
 evidence: research-claim
 evidenceNote:
-  zh: 倉庫公開且含 run.py、requirements.txt 與 templates，但執行需要 Gemini Live API 金鑰；2026-11-29 查證 README 與倉庫均未提供託網 demo 網址，也未在本機啟動服務，因此即時翻譯延遲與口型同步效果屬研究宣稱而非已驗證結果。
-  en: The repository is public and ships run.py, requirements.txt, and templates, but running it needs a Gemini Live API key. Checked on 2026-11-29 — neither the README nor the repository offers a hosted demo, and the service was not started locally, so the latency and lip-sync results remain research claims rather than verified outcomes.
+  zh: 2026-12-27 在本機完成三次 WebSocket 連線，逐次核對二進位與 Base64 音訊，並在斷線後確認工作階段已釋放。Werkzeug 在斷線後仍記錄 HTTP 500。測試以本機佇列取代雲端翻譯，未量測翻譯延遲、準確率或口型同步。
+  en: On 2026-12-27, three local WebSocket sessions delivered matching binary and Base64 audio and released their resources on disconnect. Werkzeug logged HTTP 500 after disconnect. These tests stopped at the audio queue, so translation latency, accuracy and lip sync remain unmeasured.
 year: 2026
-title: realtime-translator-avatar-live
+title: Avatar Live
 tagline:
   zh: 按住說話的即時多語言翻譯與聲音驅動角色。
   en: Push-to-talk real-time translation with audio-driven avatars.
@@ -29,4 +29,6 @@ stack: [Python, Flask, Socket.IO, AudioWorklet, Gemini Live]
 links:
   - label: { zh: GitHub, en: GitHub }
     url: https://github.com/NextBai/realtime-translator-avatar-live
+  - label: { zh: 程式碼典藏 DOI, en: Source code DOI }
+    url: https://doi.org/10.5281/zenodo.25675243
 ---
