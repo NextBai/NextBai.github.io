@@ -50,7 +50,7 @@ const ogBackdropSvg = Buffer.from(`
 
     <rect x="354" y="392" width="134" height="44" rx="3" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="1.2"/>
     <rect x="354" y="392" width="4" height="44" rx="1" fill="#3D5E4C"/>
-    <text x="372" y="420" fill="#2C2A27">5 Essays</text>
+    <text x="372" y="420" fill="#2C2A27">12 Essays</text>
 
     <rect x="502" y="392" width="142" height="44" rx="3" fill="#FFFFFF" stroke="#D8D2C7" stroke-width="1.2"/>
     <rect x="502" y="392" width="4" height="44" rx="1" fill="#2C2A27"/>

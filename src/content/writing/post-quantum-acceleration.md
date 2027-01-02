@@ -3,7 +3,7 @@ slug: post-quantum-acceleration
 date: '2026-12-26'
 category: systems
 title:
-  zh: "八家大廠聯手，後量子密碼的時程為什麼突然提前？"
+  zh: "九家大廠聯手，後量子密碼的時程為什麼突然提前？"
   en: "Nine Tech Firms Just Moved Post-Quantum Cryptography Forward"
 summary:
   zh: "2026-12-02 九家公司聯合支持美國 NIST 後量子密碼標準加速；Anthropic 與 OpenAI 測試未發布模型時發現古典密碼數學弱點；微軟遷移目標從 2029 提前到 2027 年底。"
