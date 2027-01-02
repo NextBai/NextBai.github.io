@@ -22,8 +22,10 @@ test('Open Graph image exists at 1200 by 630', async () => {
   assert.equal(metadata.height, 630);
 });
 
-test('all 12 editorial writing covers exist at 1200 by 675 WebP', async () => {
+test('all 14 editorial writing covers exist at 1200 by 675 WebP', async () => {
   const slugs = [
+    'ai-pushback-thirteen-models',
+    'fourgifts-taiwan-open-source',
     'post-quantum-acceleration',
     'ai-agents-wedding',
     'claude-conjectures',
